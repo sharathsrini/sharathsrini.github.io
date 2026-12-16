@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sharath Srinivasan · Robotics &amp; AI Engineer</title>
-<meta name="description" content="Sharath Srinivasan builds robots and AI that leave the lab: autonomous vehicles, Physical AI research, energy-market anomaly detection at Uniper, and enterprise AI agents.">
+<meta name="description" content="Sharath Srinivasan, Specialist Programmer in the Infosys Strategic Technology Group: autonomous vehicles and robots on ROS, data platforms and machine learning on Snowflake, and AI agents for business work.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -164,6 +164,27 @@ h2{font-size:clamp(34px,4.8vw,58px);line-height:1.05;letter-spacing:-.035em;marg
 .archive a:hover{color:var(--amber)}
 .star{color:var(--amber)}
 
+.stack dl{margin:8px 0 0;border-top:1px solid var(--line)}
+.stack dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.stack dt{color:var(--ink);font-weight:600;font-size:16px;padding-top:2px}
+.stack dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.stack dd span{font-family:var(--mono);font-size:12px;color:var(--body);border:1px solid var(--line);border-radius:999px;padding:3px 10px;transition:color .2s,border-color .2s}
+.stack dd span:hover{color:var(--ink);border-color:rgba(255,180,0,.5)}
+.act-sum{font-size:16px;color:var(--body);margin:0 0 16px}
+.act-sum b{color:var(--ink);font-weight:600}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;overflow-x:auto;padding-bottom:6px;min-height:20px}
+.heat i,.act-legend i{display:block;width:11px;height:11px;border-radius:2px;background:#161c26}
+.heat .l1,.act-legend .l1{background:#1b3466}.heat .l2,.act-legend .l2{background:#2550a8}.heat .l3,.act-legend .l3{background:#4c86ff}.heat .l4,.act-legend .l4{background:#a9c6ff}
+.act-legend{display:flex;align-items:center;gap:4px;justify-content:flex-end;color:var(--faint);font-size:11px;margin:6px 0 18px}
+.act-legend span{margin:0 4px}
+.recent{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.recent li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.recent li span{color:var(--faint);font-family:var(--mono);font-size:12px;padding-top:3px;white-space:nowrap}
+.recent a{text-decoration:none;color:var(--ink);font-weight:600}
+.recent a:hover{color:var(--amber)}
+.recent div{color:var(--mute);font-size:14px}
+.act-note{color:var(--faint);font-size:14px;margin:14px 0 0}
+@media (max-width:760px){.stack dl>div{grid-template-columns:minmax(0,1fr);gap:8px}}
 .tools p{margin:0 0 10px;font-size:16px}
 .tools b{color:var(--ink);font-weight:600;display:inline-block;min-width:150px}
 
@@ -223,8 +244,8 @@ footer p{margin:0;line-height:1.6}
 <header id="topbar">
   <a class="mark" href="#top">Sharath Srinivasan <i>/ robotics &amp; AI</i></a>
   <nav aria-label="Main">
+    <a class="opt" href="#stack">Stack</a>
     <a class="opt" href="#work">Work</a>
-    <a class="opt" href="#research">Research</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -233,22 +254,22 @@ footer p{margin:0;line-height:1.6}
 <main id="top">
   <section class="hero" data-scene="0" data-cap="fig. 0|sensor sphere, 16k points">
     <div class="wrap">
-      <p class="kicker mono"><span class="live" aria-hidden="true"></span>Düsseldorf · Infosys, on site at Uniper</p>
+      <p class="kicker mono"><span class="live" aria-hidden="true"></span>Infosys · Strategic Technology Group</p>
       <div id="nameHost">
         <h1 id="name" class="split" aria-label="Sharath Srinivasan"><span class="ln">Sharath</span><span class="ln">Srinivasan</span></h1>
       </div>
-      <p class="lede">I build machines and models that have to work outside the lab. Nine years of
-        <span class="rot"><span class="c1 on">autonomous vehicles and robots,</span><span class="c2" aria-hidden="true">energy-market machine learning,</span><span class="c3" aria-hidden="true">agents that do real work,</span></span>
-        from first prototype to the people who use it.</p>
+      <p class="lede">I write software for machines and data that have to work outside the lab. Nine years of
+        <span class="rot"><span class="c1 on">robots and self-driving vehicles,</span><span class="c2" aria-hidden="true">data platforms and machine learning,</span><span class="c3" aria-hidden="true">AI agents for business work,</span></span>
+        from the first prototype to the people who use it.</p>
       <div class="cta">
-        <a class="btn primary" href="#work">See the work <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn primary" href="#stack">See the stack <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn" href="https://github.com/sharathsrini">GitHub</a>
       </div>
       <div class="facts reveal">
-        <div><b class="num" data-count="9" data-suffix="+">9+</b><span>years in robotics, autonomy and deep learning</span></div>
+        <div><b class="num" data-count="9" data-suffix="+">9+</b><span>years at Infosys, since 2017</span></div>
         <div><b class="num" data-count="4">4</b><span>vehicle types made to drive themselves</span></div>
+        <div><b class="num" data-count="70" data-suffix="+">70+</b><span>tools and frameworks used in real projects</span></div>
         <div><b class="num" data-count="156">156</b><span>stars on my Kalman filter notebook</span></div>
-        <div><b>MTech</b><span>AI/ML at BITS Pilani, in progress</span></div>
       </div>
     </div>
     <div class="cue mono" aria-hidden="true"><i></i>scroll</div>
@@ -256,26 +277,26 @@ footer p{margin:0;line-height:1.6}
 
   <section class="chapter" id="robotics" data-scene="1" data-cap="fig. 1|lidar rings over terrain, planned path in amber" style="--c:var(--blue)">
     <div class="wrap"><div class="txt reveal">
-      <div class="eyebrow mono">01 · Robotics &amp; Physical AI</div>
-      <h2>Robots that see, plan and move on real floors.</h2>
-      <p>At Infosys I helped build an autonomous platform that drove tow trucks, forklifts, golf carts and warehouse robots: 3D localisation, a Hybrid&nbsp;A* planner, model predictive control and a lot of C++ that had to hold up on a shop floor. Today the same instincts go into Physical AI research with ROS&nbsp;2, Isaac Sim digital twins and vision-language-action models.</p>
+      <div class="eyebrow mono">01 · Robots and vehicles</div>
+      <h2>Robots that find their way on real floors and fields.</h2>
+      <p>I write the software that lets a vehicle work out where it is from laser scans, plan a route around people and pallets, steer without jerking, and dock where it should. Most of it is C++ and Python on ROS, and it has run on tow trucks, forklifts, golf carts, warehouse robots and farm machines.</p>
       <ul class="points">
-        <li><span class="mono">award</span><span>Infosys Award for Excellence for the autonomous platform.</span></li>
-        <li><span class="mono">5G</span><span>Multi-master ROS over a private 5G network in the 5G.NATURAL test field in North Rhine-Westphalia.</span></li>
-        <li><span class="mono">2026</span><span>Represented our humanoid and AMR platform at Hannover Messe.</span></li>
+        <li><span class="mono">award</span><span>Infosys Award for Excellence for the autonomous vehicle platform.</span></li>
+        <li><span class="mono">farm</span><span>Two potato harvesters and a supply vehicle that coordinate over a private 5G network, with a camera that sorts potatoes as they come in.</span></li>
+        <li><span class="mono">rover</span><span>A research rover built from scratch on ROS&nbsp;2 and NVIDIA Jetson, tried out in Isaac Sim first, that takes spoken instructions.</span></li>
       </ul>
     </div></div>
   </section>
 
-  <section class="chapter" id="energy" data-scene="2" data-cap="fig. 2|forward curves by trading day, anomalies in red" style="--c:var(--amber)">
+  <section class="chapter" id="data" data-scene="2" data-cap="fig. 2|daily price curves, outliers in red" style="--c:var(--amber)">
     <div class="wrap"><div class="txt reveal">
-      <div class="eyebrow mono">02 · Energy-market ML</div>
-      <h2>Catching what's wrong in a forward curve before a trader has to.</h2>
-      <p>Since 2023 I've led AI/ML work for energy trading and risk at Uniper. The main piece is an anomaly-detection platform for gas, LNG and power forward curves, built natively on Snowflake. Several unsupervised detectors vote on every curve, and a language model explains each flag in plain words for the analysts who have to act on it.</p>
+      <div class="eyebrow mono">02 · Data and machine learning</div>
+      <h2>Finding the wrong number before someone acts on it.</h2>
+      <p>For energy trading teams I build checks that read market data every day, flag values that look wrong and say why in plain words. I start with simple statistics and only add models where they catch more. The whole chain runs on Snowflake, from the raw feeds to the app the analysts open.</p>
       <ul class="points">
-        <li><span class="mono">tested</span><span>Checked against real market stress, including the 2022 energy crisis.</span></li>
-        <li><span class="mono">data</span><span>Moved a large Oracle energy-data estate to Snowflake and dbt.</span></li>
-        <li><span class="mono">agents</span><span>LLM agents that take the manual work out of PnL adjustment workflows.</span></li>
+        <li><span class="mono">checks</span><span>Median and z-score rules first, then isolation forests and other methods that need no labelled data.</span></li>
+        <li><span class="mono">move</span><span>Moved a large reporting database from Oracle to Snowflake and dbt.</span></li>
+        <li><span class="mono">apps</span><span>Streamlit apps where analysts review each flag and see the reason for it.</span></li>
       </ul>
     </div></div>
   </section>
@@ -283,10 +304,10 @@ footer p{margin:0;line-height:1.6}
   <section class="chapter" id="agents" data-scene="3" data-cap="fig. 3|an orchestrator and nine agents" style="--c:var(--green)">
     <div class="wrap"><div class="txt reveal">
       <div class="eyebrow mono">03 · AI agents</div>
-      <h2>Agent teams that hand off, check and finish the job.</h2>
-      <p>I design multi-agent systems for enterprise work: an orchestrator that routes to specialist agents for SAP, ServiceNow and company knowledge, with retrieval, tool use, and a human in the loop wherever a mistake would cost money. I've built them on LangGraph, Azure AI Foundry and Snowflake Cortex.</p>
+      <h2>Agents that finish a piece of work, with a person checking.</h2>
+      <p>I build agent systems that read documents, look things up in SAP, ServiceNow and company files, and pass work to each other. A person approves anything that costs money. I've built them with LangGraph, CrewAI, Azure AI Foundry and Snowflake Cortex.</p>
       <ul class="points">
-        <li><span class="mono">open</span><span><a href="https://github.com/sharathsrini/Agentic-Invoice-Auditor">Agentic Invoice Auditor</a>: multilingual invoices checked against an ERP by a team of agents.</span></li>
+        <li><span class="mono">open</span><span><a href="https://github.com/sharathsrini/Agentic-Invoice-Auditor">Agentic Invoice Auditor</a>: invoices in several languages checked against an ERP by a team of agents.</span></li>
         <li><span class="mono">robots</span><span><a href="https://github.com/sharathsrini/Temi-Sap-Control">Temi SAP Control</a>: SAP tells a service robot where to go.</span></li>
       </ul>
     </div></div>
@@ -296,14 +317,15 @@ footer p{margin:0;line-height:1.6}
     <div class="wrap">
       <aside class="side">
         <div class="who">Sharath Srinivasan</div>
-        <div class="what">Specialist Programmer and AI Engineering Lead, Infosys Strategic Technology Group</div>
+        <div class="what">Specialist Programmer, Infosys Strategic Technology Group</div>
         <ul class="toc" aria-label="On this page">
           <li><a href="#about">About</a></li>
+          <li><a href="#stack">Stack</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#research">Research</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#activity">Activity</a></li>
           <li><a href="#archive">Archive</a></li>
-          <li><a href="#toolbox">Toolbox</a></li>
         </ul>
         <div class="links"><a href="https://github.com/sharathsrini">GitHub</a><a href="#contact">Contact</a></div>
       </aside>
@@ -312,9 +334,28 @@ footer p{margin:0;line-height:1.6}
         <section id="about">
           <span class="label">About</span>
           <h2 class="reveal">Engineer first, then whatever the problem needs.</h2>
-          <p class="reveal">I started in self-driving cars: Kalman filters, lane finding and a capstone where our team's ROS code drove a real car. That became six years of robotics at Infosys, getting forklifts, tow trucks and golf carts to drive themselves on real sites. Along the way I picked up data science, and in 2023 I moved to Düsseldorf to lead AI/ML for energy trading and risk at Uniper.</p>
-          <p class="reveal">What ties it together is the gap between a demo and a system people rely on. I care about the dull parts that close it: test data that looks like the real world, explanations a domain expert can check, and code a colleague can pick up. I mentor four specialist programmers, make short Manim explainer videos on ML methods for my team, and I'm finishing an MTech in AI/ML at BITS Pilani.</p>
+          <p class="reveal">I started in self-driving cars: filters, lane finding and a capstone where our team's ROS code drove a real car. I joined Infosys in 2017 and spent six years getting tow trucks, forklifts, golf carts and warehouse robots to drive themselves on real sites. Along the way I picked up data engineering and machine learning, and then AI agents.</p>
+          <p class="reveal">Since 2023 I've been a Specialist Programmer in the Infosys Strategic Technology Group. It's a small core team of engineers who work across many technologies and take on the technically hardest parts of client projects. For me that means a robot one quarter and a data platform or an agent system the next.</p>
+          <p class="reveal">I mentor four engineers in the group and guide three more on the robotics team, and I make short animated explainers on machine learning methods for colleagues.</p>
           <p class="reveal" style="color:var(--mute)">Off the clock: chess, badminton, Formula 1, the gym, cooking South Indian food on weekends, and learning German (B1, slowly).</p>
+        </section>
+
+        <section id="stack" class="stack">
+          <span class="label">Stack</span>
+          <h2 class="reveal">What I've built with</h2>
+          <p class="reveal" style="color:var(--mute);font-size:16px">Everything here has been in a project that shipped or a prototype a client used.</p>
+          <dl class="reveal">
+            <div><dt>Robotics</dt><dd><span>ROS</span><span>ROS 2</span><span>multi-master ROS</span><span>Nav2</span><span>Isaac Sim</span><span>NVIDIA Jetson</span><span>SLAM</span><span>NDT localisation</span><span>multi-lidar</span><span>Hybrid A*</span><span>model predictive control</span><span>PID</span><span>Kalman and particle filters</span><span>fleet management</span><span>private 5G</span></dd></div>
+            <div><dt>Vision</dt><dd><span>OpenCV</span><span>CNN classifiers</span><span>semantic segmentation</span><span>object detection</span><span>Azure Vision</span><span>Groq Llama Vision</span></dd></div>
+            <div><dt>Machine learning</dt><dd><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>anomaly detection</span><span>isolation forest</span><span>MAD and z-score</span><span>time-series forecasting</span><span>deep reinforcement learning</span><span>vision-language-action models</span></dd></div>
+            <div><dt>LLMs and agents</dt><dd><span>LangChain</span><span>LangGraph</span><span>CrewAI</span><span>Azure AI Foundry</span><span>Azure AI Agent Service</span><span>Azure OpenAI</span><span>Copilot Studio</span><span>Gemini</span><span>Snowflake Cortex</span><span>retrieval (RAG)</span><span>vector stores</span></dd></div>
+            <div><dt>Data</dt><dd><span>Snowflake</span><span>Snowpark</span><span>dbt</span><span>Oracle</span><span>SAP BODS</span><span>Azure Data Factory</span><span>Postgres</span><span>Streamlit</span><span>ETL</span><span>warehouse migration</span></dd></div>
+            <div><dt>Cloud</dt><dd><span>AWS SageMaker</span><span>AWS RoboMaker</span><span>S3</span><span>CloudWatch</span><span>Azure ML</span><span>Azure IoT</span><span>AKS</span><span>Terraform</span></dd></div>
+            <div><dt>Build and ship</dt><dd><span>Docker</span><span>Kubernetes</span><span>Jenkins</span><span>GitHub Actions</span><span>Azure DevOps</span><span>Git</span><span>Linux</span></dd></div>
+            <div><dt>Business systems</dt><dd><span>SAP HANA</span><span>ServiceNow</span></dd></div>
+            <div><dt>Languages</dt><dd><span>Python</span><span>C++</span><span>C</span><span>SQL</span><span>Kotlin</span><span>Swift</span></dd></div>
+            <div><dt>Hardware</dt><dd><span>ECU firmware</span><span>battery management</span><span>radar and inertial sensors</span></dd></div>
+          </dl>
         </section>
 
         <section id="work">
@@ -324,40 +365,32 @@ footer p{margin:0;line-height:1.6}
             <li class="job reveal">
               <div class="when mono num">2023 — now</div>
               <div>
-                <h3>Specialist Programmer and AI Engineering Lead</h3>
-                <div class="org">Infosys Strategic Technology Group · on site at Uniper, Düsseldorf</div>
-                <p>I lead AI/ML for Uniper's energy trading and risk teams, from the first notebook to production on Snowflake.</p>
+                <h3>Specialist Programmer</h3>
+                <div class="org">Infosys Strategic Technology Group</div>
+                <p>Hands-on engineering across robots, data and AI, usually where a project is new or technically hard.</p>
                 <ul>
-                  <li>Built a forward-curve anomaly-detection platform for gas, LNG and power that fuses several detectors into one verdict and explains it in plain language.</li>
-                  <li>Migrated a large Oracle energy-data estate to Snowflake and dbt, including PnL and risk reporting.</li>
-                  <li>Shipped LLM agents for PnL adjustment workflows, and multi-agent prototypes across SAP, ServiceNow and RAG.</li>
-                  <li>Mentor four specialist programmers.</li>
+                  <li>Data and machine learning for an energy trading client: daily checks on market prices, a move from Oracle to Snowflake, and assistants that cut manual correction work.</li>
+                  <li>A research rover built from scratch: mapping, localisation, route planning and recovery on ROS&nbsp;2 and NVIDIA Jetson, tried out in Isaac Sim first, with spoken instructions through Gemini.</li>
+                  <li>Isaac Sim copies of our warehouse robots, shown with videos of the real ones at Hannover Messe 2026.</li>
+                  <li>Agent prototypes that connect SAP, ServiceNow and company documents.</li>
+                  <li>Mentor four engineers in the group and guide three on the robotics team.</li>
                 </ul>
-                <div class="tags"><span>Snowflake</span><span>Snowpark</span><span>dbt</span><span>Streamlit</span><span>PyTorch</span><span>LangGraph</span><span>Azure AI Foundry</span></div>
+                <div class="tags"><span>ROS 2</span><span>Isaac Sim</span><span>Jetson</span><span>Snowflake</span><span>dbt</span><span>Streamlit</span><span>LangGraph</span><span>Azure AI Foundry</span></div>
               </div>
             </li>
             <li class="job reveal">
-              <div class="when mono num">2023 — now</div>
+              <div class="when mono num">2017 — 2023</div>
               <div>
-                <h3>Physical AI research</h3>
-                <div class="org">Infosys · humanoid and AMR programme</div>
-                <p>An autonomous ROS&nbsp;2 stack for a two-wheel-drive rover with an Isaac Sim digital twin, motion planning for humanoid platforms, and experiments in deep-RL obstacle avoidance and fine-tuning small vision-language-action models.</p>
-                <div class="tags"><span>ROS 2</span><span>Isaac Sim</span><span>Nav2</span><span>Docker</span><span>VLA</span><span>Deep RL</span></div>
-              </div>
-            </li>
-            <li class="job reveal">
-              <div class="when mono num">earlier</div>
-              <div>
-                <h3>Robotics Engineer, then Specialist Programmer</h3>
+                <h3>Robotics engineer, then Specialist Programmer</h3>
                 <div class="org">Infosys</div>
-                <p>Six years building autonomy that runs on real vehicles.</p>
+                <p>Six years of autonomy that runs on real vehicles.</p>
                 <ul>
-                  <li>Autonomous platform for tow trucks, forklifts, golf carts and AMRs: NDT 3D localisation, Hybrid&nbsp;A* global planning, MPC tracking. Infosys Award for Excellence.</li>
-                  <li>A self-driving golf cart stack, and multi-master ROS over private 5G in the 5G.NATURAL test field.</li>
-                  <li>Applied-AI prototypes for clients: drone-based barcode scanning in warehouses, visual inspection, and conversational GenAI avatars.</li>
-                  <li>Infosys Mysore Development Centre MVP, 2020.</li>
+                  <li>An autonomous platform for tow trucks, forklifts, golf carts and warehouse robots: localisation from laser scans, route planning, smooth steering, docking, a tow-truck model for pulling loads, and a link to the fleet management system. Infosys Award for Excellence.</li>
+                  <li>2022 to 2023: two potato harvesters and a supply vehicle that bring empty crates and take full ones, coordinating over private 5G in a German test field, with a camera model that sorts potatoes by size, colour and defects.</li>
+                  <li>Client prototypes: barcode scanning by drone in warehouses, visual inspection, and talking avatars.</li>
+                  <li>Infosys Mysore Development Centre MVP in 2020, and first prize in a smart retail hackathon.</li>
                 </ul>
-                <div class="tags"><span>C++</span><span>ROS</span><span>Hybrid A*</span><span>MPC</span><span>NDT</span><span>OpenCV</span><span>AWS RoboMaker</span></div>
+                <div class="tags"><span>C++</span><span>ROS</span><span>PyTorch</span><span>OpenCV</span><span>Docker</span><span>Kubernetes</span><span>Jenkins</span><span>AWS RoboMaker</span></div>
               </div>
             </li>
             <li class="job reveal">
@@ -369,6 +402,19 @@ footer p{margin:0;line-height:1.6}
                 <div class="tags"><span>Python</span><span>C++</span><span>TensorFlow</span><span>Keras</span><span>ROS</span></div>
               </div>
             </li>
+            <li class="job reveal">
+              <div class="when mono num">2013 — 2016</div>
+              <div>
+                <h3>Student engineering</h3>
+                <div class="org">SRM University, Chennai · Tomsk University, Russia</div>
+                <ul>
+                  <li>Firmware for the control unit and the battery management system of an electric Formula Student car, raced at Formula SAE Italy in 2015.</li>
+                  <li>Research internship at Tomsk: a drone that fuses radar with inertial sensors to take off and land without GPS.</li>
+                  <li>BTech in Electronics and Instrumentation.</li>
+                </ul>
+                <div class="tags"><span>C</span><span>embedded</span><span>radar</span><span>sensor fusion</span></div>
+              </div>
+            </li>
           </ol>
         </section>
 
@@ -376,11 +422,11 @@ footer p{margin:0;line-height:1.6}
           <span class="label">Research &amp; events</span>
           <h2 class="reveal">Recent research and events</h2>
           <ul class="items reveal">
-            <li><span class="mono num">2026</span><span><b>Two papers submitted</b>: one on multi-agent optimisation of ROS&nbsp;2 parameters, one on fine-tuning a small vision-language-action model.</span></li>
-            <li><span class="mono num">2026</span><span><b>Hannover Messe</b>, booth representative for our humanoid and AMR platform.</span></li>
+            <li><span class="mono num">2026</span><span><b>Two papers submitted</b>: one on agents that tune a robot's ROS&nbsp;2 settings, one on fine-tuning a small vision-language-action model.</span></li>
+            <li><span class="mono num">2026</span><span><b>Hannover Messe</b>: showed our warehouse robots and their Isaac Sim copies, and wrote up what vendors are shipping.</span></li>
             <li><span class="mono num">2026</span><span><b>NVIDIA GSI Open Hackathon</b>, robotics problem statements.</span></li>
-            <li><span class="mono num">2025–26</span><span><b>Infosys STG Makeathons</b>: text to SQL to chart, and AI-powered what-if simulations.</span></li>
-            <li><span class="mono">ongoing</span><span><b>Teaching</b>: Manim explainers on ML methods for my team.</span></li>
+            <li><span class="mono num">2025–26</span><span><b>Infosys STG Makeathons</b>: plain questions turned into SQL and charts, and what-if simulations.</span></li>
+            <li><span class="mono">ongoing</span><span><b>Teaching</b>: Manim explainers on machine learning methods.</span></li>
           </ul>
         </section>
 
@@ -391,14 +437,26 @@ footer p{margin:0;line-height:1.6}
           <div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Selected projects">
             <div class="ring" id="ring">
               <article class="card" style="--i:0;--c:var(--blue)"><div class="top mono"><span>01</span><span class="star">★ 156</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Kalman-Filter-for-Sensor-Fusion">Kalman Filter for Sensor Fusion</a></h3><p>Predict, measure, correct. A worked notebook on estimating state under uncertainty, and still my most-starred repo.</p><div class="foot mono"><span>Python · Jupyter</span><span>2017</span></div></article>
-              <article class="card" style="--i:1;--c:var(--green)"><div class="top mono"><span>02</span><span>new</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Agentic-Invoice-Auditor">Agentic Invoice Auditor</a></h3><p>LangGraph agents that extract, translate and validate multilingual invoices against an ERP, with RAG Q&amp;A and human review.</p><div class="foot mono"><span>Python · LangGraph</span><span>2026</span></div></article>
-              <article class="card" style="--i:2;--c:var(--amber)"><div class="top mono"><span>03</span><span>new</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Temi-Sap-Control">Temi SAP Control</a></h3><p>An Android app that turns SAP HANA navigation commands into robot moves, with live status and speech.</p><div class="foot mono"><span>Kotlin · Android</span><span>2026</span></div></article>
+              <article class="card" style="--i:1;--c:var(--green)"><div class="top mono"><span>02</span><span>new</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Agentic-Invoice-Auditor">Agentic Invoice Auditor</a></h3><p>LangGraph agents that read, translate and check invoices against an ERP, answer questions about them, and hand doubtful ones to a person.</p><div class="foot mono"><span>Python · LangGraph</span><span>2026</span></div></article>
+              <article class="card" style="--i:2;--c:var(--amber)"><div class="top mono"><span>03</span><span>new</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Temi-Sap-Control">Temi SAP Control</a></h3><p>An Android app that turns SAP HANA commands into robot moves, with live status and speech.</p><div class="foot mono"><span>Kotlin · Android</span><span>2026</span></div></article>
               <article class="card" style="--i:3;--c:var(--blue)"><div class="top mono"><span>04</span><span class="star">★ 25</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Particle-Filter">Particle Filter</a></h3><p>Localising a car from noisy measurements with a cloud of weighted guesses, in C++.</p><div class="foot mono"><span>C++</span><span>2018</span></div></article>
-              <article class="card" style="--i:4;--c:var(--red)"><div class="top mono"><span>05</span><span class="star">★ 7</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Semantic-Segmentation-for-Kitti-Dataset">Road segmentation on KITTI</a></h3><p>A fully convolutional network (FCN-VGG16) that labels every road pixel in a front-camera image.</p><div class="foot mono"><span>Python · TensorFlow</span><span>2018</span></div></article>
-              <article class="card" style="--i:5;--c:var(--amber)"><div class="top mono"><span>06</span><span>team</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Capstone-Project">Capstone: ROS on a real car</a></h3><p>With team Auto.io: waypoint following, traffic-light detection and drive-by-wire control integrated in ROS.</p><div class="foot mono"><span>ROS · C++ · Python</span><span>2018</span></div></article>
+              <article class="card" style="--i:4;--c:var(--red)"><div class="top mono"><span>05</span><span class="star">★ 7</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Semantic-Segmentation-for-Kitti-Dataset">Road segmentation on KITTI</a></h3><p>A network that labels every road pixel in a front-camera image.</p><div class="foot mono"><span>Python · TensorFlow</span><span>2018</span></div></article>
+              <article class="card" style="--i:5;--c:var(--amber)"><div class="top mono"><span>06</span><span>team</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Capstone-Project">Capstone: ROS on a real car</a></h3><p>With team Auto.io: following waypoints, reading traffic lights and driving the car through ROS.</p><div class="foot mono"><span>ROS · C++ · Python</span><span>2018</span></div></article>
             </div>
           </div>
           <div class="ctrl"><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div>
+        </section>
+
+        <section id="activity">
+          <span class="label">Activity</span>
+          <h2 class="reveal">On GitHub lately</h2>
+          <div class="act reveal" id="act">
+            <p class="act-sum" id="actSum">Loading public activity from GitHub.</p>
+            <div class="heat" id="heat" role="img" aria-label="Public GitHub contributions over the last year"></div>
+            <div class="act-legend mono" aria-hidden="true"><span>less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>more</span></div>
+            <ul class="recent" id="recent"></ul>
+            <p class="act-note">Public work only. Most client work lives in private repositories. <a href="https://github.com/sharathsrini">Full profile on GitHub</a>.</p>
+          </div>
         </section>
 
         <section id="archive">
@@ -431,24 +489,6 @@ footer p{margin:0;line-height:1.6}
           </table>
         </section>
 
-        <section id="toolbox" class="tools">
-          <span class="label">Toolbox</span>
-          <h2 class="reveal">What I reach for</h2>
-          <div class="reveal">
-            <p><b>Robotics</b>ROS and ROS&nbsp;2, multi-master ROS, Isaac Sim, Nav2, Hybrid&nbsp;A*, MPC, NDT, OpenCV</p>
-            <p><b>Machine learning</b>PyTorch, TensorFlow, unsupervised anomaly detection, time-series forecasting, VLA fine-tuning</p>
-            <p><b>Agents</b>LangGraph, LangChain, CrewAI, Azure AI Foundry, Snowflake Cortex, RAG</p>
-            <p><b>Data</b>Snowflake, Snowpark, dbt, Oracle, Postgres, Streamlit</p>
-            <p><b>Cloud and ops</b>Azure ML, AWS SageMaker and RoboMaker, Docker, Terraform, AKS</p>
-            <p><b>Languages</b>Python, C++, Kotlin, Swift, SQL</p>
-          </div>
-          <span class="label" style="margin-top:40px">Recognition</span>
-          <ul class="items reveal">
-            <li><span class="mono">Infosys</span><span><b>Award for Excellence</b>, autonomous vehicle platform</span></li>
-            <li><span class="mono num">2020</span><span><b>MVP</b>, Infosys Mysore Development Centre</span></li>
-            <li><span class="mono">hackathon</span><span><b>First prize</b>, Smart Retail hackathon</span></li>
-          </ul>
-        </section>
       </div>
     </div>
   </section>
@@ -465,7 +505,7 @@ footer p{margin:0;line-height:1.6}
 
 <footer>
   <div class="wrap">
-    <p>© 2026 Sharath Srinivasan · Düsseldorf</p>
+    <p>© 2026 Sharath Srinivasan</p>
     <p>Set in Avenir Next, with Nunito Sans where it isn't installed, and JetBrains Mono. One HTML file, no framework. The background is about 16,000 points in raw WebGL2. <span class="engine" id="engine"><i></i><span id="engineTxt">Headline in plain HTML.</span></span></p>
   </div>
 </footer>
@@ -752,6 +792,46 @@ void main(){ float l=length(gl_PointCoord-.5); float a=1.-smoothstep(0.,.5,l); a
 }
 
 
+}
+
+/* GitHub activity: daily snapshot from the repo, live public API as fallback */
+{
+const heat = document.getElementById('heat'), sum = document.getElementById('actSum'), recent = document.getElementById('recent');
+const lvl = (n, max) => n <= 0 ? 0 : Math.min(4, 1 + Math.floor(3 * n / Math.max(1, max)));
+const fmt = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const draw = days => {
+  heat.textContent = '';
+  if (!days.length) return;
+  const first = new Date(days[0].date + 'T00:00:00Z').getUTCDay();
+  for (let k = 0; k < first; k++) { const i = document.createElement('i'); i.style.visibility = 'hidden'; heat.appendChild(i); }
+  const max = Math.max(...days.map(d => d.count));
+  for (const d of days) { const i = document.createElement('i'); i.className = 'l' + lvl(d.count, max); i.title = d.count + ' on ' + fmt(d.date); heat.appendChild(i); }
+  heat.scrollLeft = heat.scrollWidth;
+};
+const fromSnapshot = () => fetch('activity.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
+  draw(j.days);
+  sum.innerHTML = '<b>' + j.total + '</b> public contributions in the last year, on <b>' + j.active_days + '</b> days. Longest streak <b>' + j.longest_streak + '</b> days.';
+});
+const fromEvents = () => fetch('https://api.github.com/users/sharathsrini/events/public?per_page=100').then(r => { if (!r.ok) throw 0; return r.json(); }).then(ev => {
+  const today = new Date(); const days = [];
+  for (let k = 89; k >= 0; k--) { const t = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - k)); days.push({ date: t.toISOString().slice(0, 10), count: 0 }); }
+  const idx = Object.fromEntries(days.map((d, k) => [d.date, k]));
+  let n = 0; for (const e of ev) { const k = idx[e.created_at.slice(0, 10)]; if (k !== undefined) { days[k].count++; n++; } }
+  draw(days);
+  sum.innerHTML = '<b>' + n + '</b> public events on GitHub in the last 90 days.';
+});
+const repos = () => fetch('https://api.github.com/users/sharathsrini/repos?sort=pushed&per_page=30').then(r => { if (!r.ok) throw 0; return r.json(); }).then(rs => {
+  for (const r of rs.filter(r => !r.fork).slice(0, 5)) {
+    const li = document.createElement('li'), a = document.createElement('a'), dv = document.createElement('div'), sp = document.createElement('span'), w = document.createElement('p');
+    w.style.margin = '0';
+    a.href = r.html_url; a.textContent = r.name;
+    dv.textContent = [r.language, r.description].filter(Boolean).join(' · ');
+    sp.textContent = 'pushed ' + fmt(r.pushed_at.slice(0, 10));
+    w.appendChild(a); w.appendChild(dv); li.appendChild(w); li.appendChild(sp); recent.appendChild(li);
+  }
+});
+fromSnapshot().catch(() => fromEvents()).catch(() => { sum.textContent = 'GitHub activity could not be loaded just now.'; });
+repos().catch(() => {});
 }
 </script>
 </body>
