@@ -1,72 +1,758 @@
----
-layout: page
-title: Sharath Srinivasan
-subtitle: This is where I share my findings and experiments with my friends 
-use-site-title: true
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharath Srinivasan · Robotics &amp; AI Engineer</title>
+<meta name="description" content="Sharath Srinivasan builds robots and AI that leave the lab: autonomous vehicles, Physical AI research, energy-market anomaly detection at Uniper, and enterprise AI agents.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0e13;--ink:#f1f3f7;--body:#c5ccd8;--mute:#8b94a5;--faint:#5c6576;--line:rgba(255,255,255,.08);
+  --blue:#4c86ff;--sky:#8db4ff;--amber:#ffb400;--green:#1fd17f;--red:#ff5a4d;
+  --sans:"Avenir Next","Avenir","Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--sans);font-size:18px;line-height:1.65;font-weight:400;
+  font-optical-sizing:auto;font-kerning:normal;font-feature-settings:"kern","liga","calt";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+::selection{background:rgba(76,134,255,.35);color:#fff}
+a{color:var(--ink);text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:rgba(255,255,255,.25);transition:text-decoration-color .2s,color .2s}
+a:hover{text-decoration-color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+h1,h2,h3{color:var(--ink);font-weight:700;text-wrap:balance;margin:0}
+p{text-wrap:pretty}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
+.num{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px}
+.skip:focus{left:12px}
 
-<div class="posts-list">
-  {% for post in paginator.posts %}
-  <article class="post-preview">
-    <a href="{{ post.url | relative_url }}">
-	  <h2 class="post-title">{{ post.title }}</h2>
+#scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(110% 90% at 0% 50%,rgba(11,14,19,.94) 0%,rgba(11,14,19,.6) 42%,rgba(11,14,19,0) 72%)}
+.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+main,header,footer{position:relative;z-index:2}
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:6;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--amber),var(--green))}
 
-	  {% if post.subtitle %}
-	  <h3 class="post-subtitle">
-	    {{ post.subtitle }}
-	  </h3>
-	  {% endif %}
-    </a>
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,4vw,56px);
+  background:linear-gradient(rgba(11,14,19,.85),rgba(11,14,19,0));transition:background .3s}
+header.solid{background:rgba(11,14,19,.72);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line)}
+.mark{font-weight:700;letter-spacing:-.01em;text-decoration:none;color:var(--ink);font-size:16px}
+.mark i{font-style:normal;color:var(--faint);font-weight:500}
+header nav{display:flex;gap:clamp(14px,2.6vw,32px);font-size:14px;font-weight:500}
+header nav a{text-decoration:none;color:var(--mute)}
+header nav a:hover{color:var(--ink)}
 
-    <p class="post-meta">
-      Posted on {{ post.date | date: site.date_format }}
-    </p>
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
 
-    <div class="post-entry-container">
-      {% if post.image %}
-      <div class="post-image">
-        <a href="{{ post.url | relative_url }}">
-          <img src="{{ post.image | relative_url }}">
-        </a>
+.hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 90px;position:relative}
+.hero .wrap{width:100%}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--mute);margin:0 0 22px}
+.kicker .live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(31,209,127,.6);animation:live 2.4s infinite}
+@keyframes live{70%{box-shadow:0 0 0 9px rgba(31,209,127,0)}100%{box-shadow:0 0 0 0 rgba(31,209,127,0)}}
+#nameHost{position:relative;max-width:880px}
+h1{font-size:clamp(52px,9.4vw,128px);line-height:.94;letter-spacing:-.045em;font-weight:700}
+h1 .ln{display:block}
+h1 .ln:last-child{color:transparent;-webkit-text-stroke:1.2px rgba(241,243,247,.9);font-weight:600}
+#hic{display:block;width:100%}
+.split .ch{display:inline-block;opacity:0;transform:translateY(.42em) rotateX(-72deg);transform-origin:50% 100%;animation:rise 1s var(--ease) forwards;animation-delay:calc(var(--d)*26ms + 120ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.lede{font-size:clamp(20px,2vw,24px);line-height:1.5;color:var(--body);max-width:640px;margin:30px 0 0}
+.rot{display:inline-grid;vertical-align:bottom;height:1.5em;overflow:hidden}
+.rot span{grid-area:1/1;transition:transform .8s var(--ease),opacity .8s;transform:translateY(100%);opacity:0;white-space:nowrap;font-weight:600}
+.rot span.on{transform:none;opacity:1}.rot span.out{transform:translateY(-100%);opacity:0}
+.rot .c1{color:var(--sky)}.rot .c2{color:var(--amber)}.rot .c3{color:var(--green)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;color:var(--ink);
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);transition:transform .25s var(--ease),border-color .25s,background .25s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.06)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn .arr{transition:transform .25s var(--ease)}.btn:hover .arr{transform:translateX(3px)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:56px 0 0;max-width:900px;border-top:1px solid var(--line)}
+.facts div{padding:18px 18px 0 0}
+.facts b{display:block;color:var(--ink);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.facts span{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:6px}
+.cue{position:absolute;left:clamp(18px,4vw,56px);bottom:26px;color:var(--faint);display:flex;align-items:center;gap:10px}
+.cue i{display:block;width:1px;height:36px;background:linear-gradient(var(--ink),transparent);animation:cue 2.2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.figcap{position:fixed;right:clamp(18px,4vw,56px);bottom:24px;z-index:3;color:var(--faint);text-align:right;pointer-events:none}
+.figcap b{color:var(--mute);font-weight:500}
+
+.chapter{min-height:100svh;display:flex;align-items:center;padding:14vh 0}
+.chapter .txt{max-width:540px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--mute);margin-bottom:20px}
+.eyebrow::before{content:"";width:12px;height:12px;border-radius:50%;border:3px solid var(--c);flex:none}
+h2{font-size:clamp(34px,4.8vw,58px);line-height:1.05;letter-spacing:-.035em;margin-bottom:22px}
+.chapter p{margin:0 0 18px}
+.points{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--line)}
+.points li{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;font-size:16px;line-height:1.5}
+.points li .mono{color:var(--c);padding-top:3px}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.index{padding:18vh 0 8vh;position:relative;--mx:50%;--my:50%}
+.index::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--mx) var(--my),rgba(76,134,255,.07),transparent 60%)}
+.index .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(40px,6vw,96px);position:relative}
+.side{position:sticky;top:110px;align-self:start}
+.side .who{color:var(--ink);font-weight:600;font-size:20px;letter-spacing:-.01em}
+.side .what{color:var(--mute);font-size:15px;line-height:1.5;margin:6px 0 32px}
+.toc{list-style:none;margin:0;padding:0}
+.toc a{display:flex;align-items:center;gap:14px;padding:7px 0;text-decoration:none;color:var(--faint);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:color .25s}
+.toc a::before{content:"";width:28px;height:1px;background:currentColor;transition:width .35s var(--ease)}
+.toc a:hover,.toc a.on{color:var(--ink)}
+.toc a.on::before{width:64px}
+.side .links{margin-top:36px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+.content{max-width:720px}
+.content section{padding:0 0 15vh;scroll-margin-top:100px}
+.content h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:24px}
+.label{color:var(--faint);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;margin:0 0 14px;display:block}
+.content p{margin:0 0 18px}
+
+.list{list-style:none;margin:0;padding:0}
+.list>li{transition:opacity .3s,background .3s,border-color .3s}
+.list:hover>li{opacity:.45}
+.list:hover>li:hover{opacity:1}
+.job{display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;padding:24px;margin:0 -24px 6px;border-radius:14px;border:1px solid transparent}
+.job:hover{background:rgba(255,255,255,.025);border-color:var(--line)}
+.job .when{color:var(--faint);padding-top:5px}
+.job h3{font-size:19px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
+.job .org{color:var(--mute);font-size:15px;margin:2px 0 12px}
+.job p{font-size:16px;line-height:1.62;margin:0 0 10px}
+.job ul{margin:0 0 12px;padding-left:18px;font-size:16px;line-height:1.55}
+.job ul li{margin:4px 0}
+.job ul li::marker{color:var(--faint)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-family:var(--mono);font-size:11.5px;color:var(--sky);background:rgba(76,134,255,.1);border-radius:999px;padding:3px 10px}
+
+.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.items li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.55}
+.items .mono{color:var(--faint);padding-top:3px}
+.items b{color:var(--ink);font-weight:600}
+
+.stage{perspective:1500px;height:430px;display:grid;place-items:center;position:relative;touch-action:pan-y;cursor:grab;border-radius:18px;margin:8px 0 0}
+.stage:active{cursor:grabbing}
+.ring{position:relative;width:290px;height:330px;transform-style:preserve-3d;transition:transform 1s var(--ease)}
+.card{position:absolute;inset:0;transform:rotateY(calc(var(--i)*60deg)) translateZ(310px);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:24px;display:flex;flex-direction:column;
+  background:linear-gradient(165deg,rgba(30,36,47,.95),rgba(14,18,24,.97));border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 80px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05);transition:border-color .3s}
+.card .top{display:flex;justify-content:space-between;color:var(--faint)}
+.card .bar{height:3px;width:36px;border-radius:3px;background:var(--c);margin:16px 0 18px}
+.card h3{font-size:21px;line-height:1.2;margin:0 0 10px;letter-spacing:-.015em}
+.card p{margin:0;font-size:15px;line-height:1.55;color:var(--body)}
+.card .foot{margin-top:auto;display:flex;justify-content:space-between;color:var(--mute)}
+.card a{text-decoration:none}
+.card a::after{content:"";position:absolute;inset:0;border-radius:18px}
+.card:hover{border-color:rgba(255,255,255,.28)}
+.ctrl{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--ink);font:inherit;font-size:18px;cursor:pointer;transition:background .2s,border-color .2s}
+.ctrl button:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.35)}
+
+.archive{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.archive th{text-align:left;color:var(--faint);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:0 12px 10px 0;border-bottom:1px solid var(--line)}
+.archive td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+.archive td.y{color:var(--faint);font-family:var(--mono);font-size:12.5px;padding-top:15px;white-space:nowrap}
+.archive td.l{color:var(--mute);font-family:var(--mono);font-size:12px;padding-top:15px;white-space:nowrap}
+.archive tr.grp td{color:var(--ink);font-weight:600;padding-top:28px;border-bottom:1px solid rgba(255,255,255,.14)}
+.archive tbody tr:not(.grp){transition:background .2s}
+.archive tbody tr:not(.grp):hover{background:rgba(255,255,255,.025)}
+.archive a{text-decoration:none;color:var(--ink);font-weight:600}
+.archive a:hover{color:var(--amber)}
+.star{color:var(--amber)}
+
+.tools p{margin:0 0 10px;font-size:16px}
+.tools b{color:var(--ink);font-weight:600;display:inline-block;min-width:150px}
+
+.contact{padding:10vh 0 12vh}
+.contact h2{font-size:clamp(44px,7.4vw,104px);line-height:.98;letter-spacing:-.045em;max-width:980px;margin-bottom:34px}
+.contact h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+footer{padding:0 0 44px;font-size:14px;color:var(--faint)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;border-top:1px solid var(--line);padding-top:26px}
+footer p{margin:0;line-height:1.6}
+.engine{display:inline-flex;align-items:center;gap:8px}
+.engine i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.engine.on i{background:var(--green);box-shadow:0 0 10px var(--green)}
+
+@media (max-width:980px){
+  .veil{background:linear-gradient(rgba(11,14,19,.4),rgba(11,14,19,.8))}
+  .index .wrap{grid-template-columns:minmax(0,1fr)}
+  .side{position:relative;top:0}
+  .toc{display:none}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
+  .figcap{display:none}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  header nav a.opt{display:none}
+  .chapter{min-height:auto;padding:16vh 0}
+  .points li,.job,.items li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .job{margin:0 0 6px;padding:18px 0}
+  .job:hover{background:none;border-color:transparent}
+  .stage{perspective:none;height:auto;display:block;cursor:auto}
+  .ring{transform:none!important;width:auto;height:auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;transition:none}
+  .card{position:relative;flex:0 0 84%;transform:none;scroll-snap-align:start;min-height:290px;backface-visibility:visible;-webkit-backface-visibility:visible}
+  .ctrl{display:none}
+  .archive td.l,.archive th.l{display:none}
+  .rot span{white-space:normal}.rot{height:3em}
+  .tools b{display:block}
+}
+@media (hover:none){.list:hover>li{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .split .ch{animation:none;opacity:1;transform:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .cue i,.kicker .live{animation:none}
+  .ring,.rot span,.toc a::before{transition:none}
+  .progress{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="figcap mono" id="figcap" aria-hidden="true"></div>
+
+<header id="topbar">
+  <a class="mark" href="#top">Sharath Srinivasan <i>/ robotics &amp; AI</i></a>
+  <nav aria-label="Main">
+    <a class="opt" href="#work">Work</a>
+    <a class="opt" href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" data-scene="0" data-cap="fig. 0|sensor sphere, 16k points">
+    <div class="wrap">
+      <p class="kicker mono"><span class="live" aria-hidden="true"></span>Düsseldorf · Infosys, on site at Uniper</p>
+      <div id="nameHost">
+        <h1 id="name" class="split" aria-label="Sharath Srinivasan"><span class="ln">Sharath</span><span class="ln">Srinivasan</span></h1>
       </div>
-      {% endif %}
-      <div class="post-entry">
-        {{ post.excerpt | strip_html | xml_escape | truncatewords: site.excerpt_length }}
-        {% assign excerpt_word_count = post.excerpt | number_of_words %}
-        {% if post.content != post.excerpt or excerpt_word_count > site.excerpt_length %}
-          <a href="{{ post.url | relative_url }}" class="post-read-more">[Read&nbsp;More]</a>
-        {% endif %}
+      <p class="lede">I build machines and models that have to work outside the lab. Nine years of
+        <span class="rot"><span class="c1 on">autonomous vehicles and robots,</span><span class="c2" aria-hidden="true">energy-market machine learning,</span><span class="c3" aria-hidden="true">agents that do real work,</span></span>
+        from first prototype to the people who use it.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See the work <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn" href="https://github.com/sharathsrini">GitHub</a>
+      </div>
+      <div class="facts reveal">
+        <div><b class="num" data-count="9" data-suffix="+">9+</b><span>years in robotics, autonomy and deep learning</span></div>
+        <div><b class="num" data-count="4">4</b><span>vehicle types made to drive themselves</span></div>
+        <div><b class="num" data-count="156">156</b><span>stars on my Kalman filter notebook</span></div>
+        <div><b>MTech</b><span>AI/ML at BITS Pilani, in progress</span></div>
       </div>
     </div>
+    <div class="cue mono" aria-hidden="true"><i></i>scroll</div>
+  </section>
 
-    {% if post.tags.size > 0 %}
-    <div class="blog-tags">
-      Tags:
-      {% if site.link-tags %}
-      {% for tag in post.tags %}
-      <a href="{{ '/tags' | relative_url }}#{{- tag -}}">{{- tag -}}</a>
-      {% endfor %}
-      {% else %}
-        {{ post.tags | join: ", " }}
-      {% endif %}
+  <section class="chapter" id="robotics" data-scene="1" data-cap="fig. 1|lidar rings over terrain, planned path in amber" style="--c:var(--blue)">
+    <div class="wrap"><div class="txt reveal">
+      <div class="eyebrow mono">01 · Robotics &amp; Physical AI</div>
+      <h2>Robots that see, plan and move on real floors.</h2>
+      <p>At Infosys I helped build an autonomous platform that drove tow trucks, forklifts, golf carts and warehouse robots: 3D localisation, a Hybrid&nbsp;A* planner, model predictive control and a lot of C++ that had to hold up on a shop floor. Today the same instincts go into Physical AI research with ROS&nbsp;2, Isaac Sim digital twins and vision-language-action models.</p>
+      <ul class="points">
+        <li><span class="mono">award</span><span>Infosys Award for Excellence for the autonomous platform.</span></li>
+        <li><span class="mono">5G</span><span>Multi-master ROS over a private 5G network in the 5G.NATURAL test field in North Rhine-Westphalia.</span></li>
+        <li><span class="mono">2026</span><span>Represented our humanoid and AMR platform at Hannover Messe.</span></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="chapter" id="energy" data-scene="2" data-cap="fig. 2|forward curves by trading day, anomalies in red" style="--c:var(--amber)">
+    <div class="wrap"><div class="txt reveal">
+      <div class="eyebrow mono">02 · Energy-market ML</div>
+      <h2>Catching what's wrong in a forward curve before a trader has to.</h2>
+      <p>Since 2023 I've led AI/ML work for energy trading and risk at Uniper. The main piece is an anomaly-detection platform for gas, LNG and power forward curves, built natively on Snowflake. Several unsupervised detectors vote on every curve, and a language model explains each flag in plain words for the analysts who have to act on it.</p>
+      <ul class="points">
+        <li><span class="mono">tested</span><span>Checked against real market stress, including the 2022 energy crisis.</span></li>
+        <li><span class="mono">data</span><span>Moved a large Oracle energy-data estate to Snowflake and dbt.</span></li>
+        <li><span class="mono">agents</span><span>LLM agents that take the manual work out of PnL adjustment workflows.</span></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="chapter" id="agents" data-scene="3" data-cap="fig. 3|an orchestrator and nine agents" style="--c:var(--green)">
+    <div class="wrap"><div class="txt reveal">
+      <div class="eyebrow mono">03 · AI agents</div>
+      <h2>Agent teams that hand off, check and finish the job.</h2>
+      <p>I design multi-agent systems for enterprise work: an orchestrator that routes to specialist agents for SAP, ServiceNow and company knowledge, with retrieval, tool use, and a human in the loop wherever a mistake would cost money. I've built them on LangGraph, Azure AI Foundry and Snowflake Cortex.</p>
+      <ul class="points">
+        <li><span class="mono">open</span><span><a href="https://github.com/sharathsrini/Agentic-Invoice-Auditor">Agentic Invoice Auditor</a>: multilingual invoices checked against an ERP by a team of agents.</span></li>
+        <li><span class="mono">robots</span><span><a href="https://github.com/sharathsrini/Temi-Sap-Control">Temi SAP Control</a>: SAP tells a service robot where to go.</span></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="index" id="content" data-scene="3" data-cap="fig. 3|an orchestrator and nine agents">
+    <div class="wrap">
+      <aside class="side">
+        <div class="who">Sharath Srinivasan</div>
+        <div class="what">Specialist Programmer and AI Engineering Lead, Infosys Strategic Technology Group</div>
+        <ul class="toc" aria-label="On this page">
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#archive">Archive</a></li>
+          <li><a href="#toolbox">Toolbox</a></li>
+        </ul>
+        <div class="links"><a href="https://github.com/sharathsrini">GitHub</a><a href="#contact">Contact</a></div>
+      </aside>
+
+      <div class="content">
+        <section id="about">
+          <span class="label">About</span>
+          <h2 class="reveal">Engineer first, then whatever the problem needs.</h2>
+          <p class="reveal">I started in self-driving cars: Kalman filters, lane finding and a capstone where our team's ROS code drove a real car. That became six years of robotics at Infosys, getting forklifts, tow trucks and golf carts to drive themselves on real sites. Along the way I picked up data science, and in 2023 I moved to Düsseldorf to lead AI/ML for energy trading and risk at Uniper.</p>
+          <p class="reveal">What ties it together is the gap between a demo and a system people rely on. I care about the dull parts that close it: test data that looks like the real world, explanations a domain expert can check, and code a colleague can pick up. I mentor four specialist programmers, make short Manim explainer videos on ML methods for my team, and I'm finishing an MTech in AI/ML at BITS Pilani.</p>
+          <p class="reveal" style="color:var(--mute)">Off the clock: chess, badminton, Formula 1, the gym, cooking South Indian food on weekends, and learning German (B1, slowly).</p>
+        </section>
+
+        <section id="work">
+          <span class="label">Work</span>
+          <h2 class="reveal">Where I've worked</h2>
+          <ol class="list">
+            <li class="job reveal">
+              <div class="when mono num">2023 — now</div>
+              <div>
+                <h3>Specialist Programmer and AI Engineering Lead</h3>
+                <div class="org">Infosys Strategic Technology Group · on site at Uniper, Düsseldorf</div>
+                <p>I lead AI/ML for Uniper's energy trading and risk teams, from the first notebook to production on Snowflake.</p>
+                <ul>
+                  <li>Built a forward-curve anomaly-detection platform for gas, LNG and power that fuses several detectors into one verdict and explains it in plain language.</li>
+                  <li>Migrated a large Oracle energy-data estate to Snowflake and dbt, including PnL and risk reporting.</li>
+                  <li>Shipped LLM agents for PnL adjustment workflows, and multi-agent prototypes across SAP, ServiceNow and RAG.</li>
+                  <li>Mentor four specialist programmers.</li>
+                </ul>
+                <div class="tags"><span>Snowflake</span><span>Snowpark</span><span>dbt</span><span>Streamlit</span><span>PyTorch</span><span>LangGraph</span><span>Azure AI Foundry</span></div>
+              </div>
+            </li>
+            <li class="job reveal">
+              <div class="when mono num">2023 — now</div>
+              <div>
+                <h3>Physical AI research</h3>
+                <div class="org">Infosys · humanoid and AMR programme</div>
+                <p>An autonomous ROS&nbsp;2 stack for a two-wheel-drive rover with an Isaac Sim digital twin, motion planning for humanoid platforms, and experiments in deep-RL obstacle avoidance and fine-tuning small vision-language-action models.</p>
+                <div class="tags"><span>ROS 2</span><span>Isaac Sim</span><span>Nav2</span><span>Docker</span><span>VLA</span><span>Deep RL</span></div>
+              </div>
+            </li>
+            <li class="job reveal">
+              <div class="when mono num">earlier</div>
+              <div>
+                <h3>Robotics Engineer, then Specialist Programmer</h3>
+                <div class="org">Infosys</div>
+                <p>Six years building autonomy that runs on real vehicles.</p>
+                <ul>
+                  <li>Autonomous platform for tow trucks, forklifts, golf carts and AMRs: NDT 3D localisation, Hybrid&nbsp;A* global planning, MPC tracking. Infosys Award for Excellence.</li>
+                  <li>A self-driving golf cart stack, and multi-master ROS over private 5G in the 5G.NATURAL test field.</li>
+                  <li>Applied-AI prototypes for clients: drone-based barcode scanning in warehouses, visual inspection, and conversational GenAI avatars.</li>
+                  <li>Infosys Mysore Development Centre MVP, 2020.</li>
+                </ul>
+                <div class="tags"><span>C++</span><span>ROS</span><span>Hybrid A*</span><span>MPC</span><span>NDT</span><span>OpenCV</span><span>AWS RoboMaker</span></div>
+              </div>
+            </li>
+            <li class="job reveal">
+              <div class="when mono num">2017 — 2019</div>
+              <div>
+                <h3>Self-driving car engineering</h3>
+                <div class="org">Udacity Self-Driving Car programme · open source</div>
+                <p>Built the classics from scratch and in the open: Kalman, extended Kalman and particle filters, lane and vehicle detection, road segmentation, behavioural cloning, PID control. The capstone, with team Auto.io, was ROS code that drove a real car.</p>
+                <div class="tags"><span>Python</span><span>C++</span><span>TensorFlow</span><span>Keras</span><span>ROS</span></div>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section id="research">
+          <span class="label">Research &amp; events</span>
+          <h2 class="reveal">Recent research and events</h2>
+          <ul class="items reveal">
+            <li><span class="mono num">2026</span><span><b>Two papers submitted</b>: one on multi-agent optimisation of ROS&nbsp;2 parameters, one on fine-tuning a small vision-language-action model.</span></li>
+            <li><span class="mono num">2026</span><span><b>Hannover Messe</b>, booth representative for our humanoid and AMR platform.</span></li>
+            <li><span class="mono num">2026</span><span><b>NVIDIA GSI Open Hackathon</b>, robotics problem statements.</span></li>
+            <li><span class="mono num">2025–26</span><span><b>Infosys STG Makeathons</b>: text to SQL to chart, and AI-powered what-if simulations.</span></li>
+            <li><span class="mono">ongoing</span><span><b>Teaching</b>: Manim explainers on ML methods for my team.</span></li>
+          </ul>
+        </section>
+
+        <section id="projects">
+          <span class="label">Selected projects</span>
+          <h2 class="reveal">Things you can read the code for</h2>
+          <p class="reveal" style="color:var(--mute);font-size:16px">Drag, swipe or use the arrow keys.</p>
+          <div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Selected projects">
+            <div class="ring" id="ring">
+              <article class="card" style="--i:0;--c:var(--blue)"><div class="top mono"><span>01</span><span class="star">★ 156</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Kalman-Filter-for-Sensor-Fusion">Kalman Filter for Sensor Fusion</a></h3><p>Predict, measure, correct. A worked notebook on estimating state under uncertainty, and still my most-starred repo.</p><div class="foot mono"><span>Python · Jupyter</span><span>2017</span></div></article>
+              <article class="card" style="--i:1;--c:var(--green)"><div class="top mono"><span>02</span><span>new</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Agentic-Invoice-Auditor">Agentic Invoice Auditor</a></h3><p>LangGraph agents that extract, translate and validate multilingual invoices against an ERP, with RAG Q&amp;A and human review.</p><div class="foot mono"><span>Python · LangGraph</span><span>2026</span></div></article>
+              <article class="card" style="--i:2;--c:var(--amber)"><div class="top mono"><span>03</span><span>new</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Temi-Sap-Control">Temi SAP Control</a></h3><p>An Android app that turns SAP HANA navigation commands into robot moves, with live status and speech.</p><div class="foot mono"><span>Kotlin · Android</span><span>2026</span></div></article>
+              <article class="card" style="--i:3;--c:var(--blue)"><div class="top mono"><span>04</span><span class="star">★ 25</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Particle-Filter">Particle Filter</a></h3><p>Localising a car from noisy measurements with a cloud of weighted guesses, in C++.</p><div class="foot mono"><span>C++</span><span>2018</span></div></article>
+              <article class="card" style="--i:4;--c:var(--red)"><div class="top mono"><span>05</span><span class="star">★ 7</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Semantic-Segmentation-for-Kitti-Dataset">Road segmentation on KITTI</a></h3><p>A fully convolutional network (FCN-VGG16) that labels every road pixel in a front-camera image.</p><div class="foot mono"><span>Python · TensorFlow</span><span>2018</span></div></article>
+              <article class="card" style="--i:5;--c:var(--amber)"><div class="top mono"><span>06</span><span>team</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Capstone-Project">Capstone: ROS on a real car</a></h3><p>With team Auto.io: waypoint following, traffic-light detection and drive-by-wire control integrated in ROS.</p><div class="foot mono"><span>ROS · C++ · Python</span><span>2018</span></div></article>
+            </div>
+          </div>
+          <div class="ctrl"><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div>
+        </section>
+
+        <section id="archive">
+          <span class="label">Archive</span>
+          <h2 class="reveal">Everything else, briefly</h2>
+          <table class="archive reveal">
+            <thead><tr><th>Year</th><th>Project</th><th class="l">Built with</th></tr></thead>
+            <tbody>
+              <tr class="grp"><td colspan="3">State estimation and control</td></tr>
+              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Extended-Kalman-Filter-for-Sensor-Fusion">Extended Kalman Filter</a> <span class="star mono">★4</span><div>Lidar and radar fusion for a nonlinear system, with the Jacobians written out.</div></td><td class="l">Python</td></tr>
+              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/All-About-Filters">All About Filters</a><div>A playground of filter implementations for localising a robot.</div></td><td class="l">Python</td></tr>
+              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/PID-Control">PID Control</a><div>Steering a simulated car around a track with a hand-tuned PID loop.</div></td><td class="l">C++</td></tr>
+              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Path-Planning-For-Autonomous-Vehicles">Path planning for autonomous vehicles</a><div>Search-based planning experiments for road vehicles.</div></td><td class="l">Jupyter</td></tr>
+              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/GPS_to_Local_Coordinates">GPS to local coordinates</a><div>Turning GPS fixes into a local frame a planner can use.</div></td><td class="l">Jupyter</td></tr>
+              <tr><td class="y">2019</td><td><a href="https://github.com/sharathsrini/Transformation-and-Rotations">Transformations and rotations</a><div>Coordinate frames, the thing every robotics bug comes back to.</div></td><td class="l">Jupyter</td></tr>
+              <tr class="grp"><td colspan="3">Perception</td></tr>
+              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Traffic-Sign-Classifier">Traffic sign classifier</a> <span class="star mono">★4</span><div>A convolutional network that reads German traffic signs.</div></td><td class="l">Jupyter</td></tr>
+              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Vehicle-Detection">Vehicle detection</a><div>HOG features, colour spaces and an SVM to find cars on the road.</div></td><td class="l">Jupyter</td></tr>
+              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Advance-Lane-Detection">Advanced lane detection</a><div>Gradient thresholds and a second-order fit to track lane curvature.</div></td><td class="l">OpenCV</td></tr>
+              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Lane-Detection-Using-Computer-Vision">Lane detection</a><div>Canny edges and Hough lines, the first thing everyone builds.</div></td><td class="l">OpenCV</td></tr>
+              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Behavioral-Clonning">Behavioural cloning</a><div>A network that learned to steer from laps driven in a simulator.</div></td><td class="l">Keras</td></tr>
+              <tr class="grp"><td colspan="3">Machine learning</td></tr>
+              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Time-Series-Analysis">Time-series analysis</a><div>Decomposition, stationarity and forecasting, worked through by hand.</div></td><td class="l">Jupyter</td></tr>
+              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Human-Protein-Atlas">Human Protein Atlas</a><div>Multi-label image classification of protein locations in cells.</div></td><td class="l">Jupyter</td></tr>
+              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Pytorch_Projects">PyTorch projects</a><div>Small experiments from learning PyTorch.</div></td><td class="l">PyTorch</td></tr>
+              <tr class="grp"><td colspan="3">Apps and writing</td></tr>
+              <tr><td class="y">2025</td><td><a href="https://github.com/sharathsrini/my-digital-garden">Digital garden</a><div>Notes on robotics, ML and agents, kept as linked pages.</div></td><td class="l">Jekyll</td></tr>
+              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Virtual-Tourist">iOS apps</a><div>Virtual Tourist, Pitch Perfect, MemeMe and Food Pin, from learning Swift.</div></td><td class="l">Swift</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="toolbox" class="tools">
+          <span class="label">Toolbox</span>
+          <h2 class="reveal">What I reach for</h2>
+          <div class="reveal">
+            <p><b>Robotics</b>ROS and ROS&nbsp;2, multi-master ROS, Isaac Sim, Nav2, Hybrid&nbsp;A*, MPC, NDT, OpenCV</p>
+            <p><b>Machine learning</b>PyTorch, TensorFlow, unsupervised anomaly detection, time-series forecasting, VLA fine-tuning</p>
+            <p><b>Agents</b>LangGraph, LangChain, CrewAI, Azure AI Foundry, Snowflake Cortex, RAG</p>
+            <p><b>Data</b>Snowflake, Snowpark, dbt, Oracle, Postgres, Streamlit</p>
+            <p><b>Cloud and ops</b>Azure ML, AWS SageMaker and RoboMaker, Docker, Terraform, AKS</p>
+            <p><b>Languages</b>Python, C++, Kotlin, Swift, SQL</p>
+          </div>
+          <span class="label" style="margin-top:40px">Recognition</span>
+          <ul class="items reveal">
+            <li><span class="mono">Infosys</span><span><b>Award for Excellence</b>, autonomous vehicle platform</span></li>
+            <li><span class="mono num">2020</span><span><b>MVP</b>, Infosys Mysore Development Centre</span></li>
+            <li><span class="mono">hackathon</span><span><b>First prize</b>, Smart Retail hackathon</span></li>
+          </ul>
+        </section>
+      </div>
     </div>
-    {% endif %}
+  </section>
 
-   </article>
-  {% endfor %}
-</div>
+  <section class="contact" id="contact" data-scene="3" data-cap="fig. 3|an orchestrator and nine agents">
+    <div class="wrap">
+      <h2 class="reveal">Building something that has to <em>work</em> in the real world?</h2>
+      <div class="cta reveal">
+        <a class="btn primary" href="https://github.com/sharathsrini">Find me on GitHub <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
 
-{% if paginator.total_pages > 1 %}
-<ul class="pager main-pager">
-  {% if paginator.previous_page %}
-  <li class="previous">
-    <a href="{{ paginator.previous_page_path | relative_url }}">&larr; Newer Posts</a>
-  </li>
-  {% endif %}
-  {% if paginator.next_page %}
-  <li class="next">
-    <a href="{{ paginator.next_page_path | relative_url }}">Older Posts &rarr;</a>
-  </li>
-  {% endif %}
-</ul>
-{% endif %}
+<footer>
+  <div class="wrap">
+    <p>© 2026 Sharath Srinivasan · Düsseldorf</p>
+    <p>Set in Avenir Next, with Nunito Sans where it isn't installed, and JetBrains Mono. One HTML file, no framework. The background is about 16,000 points in raw WebGL2. <span class="engine" id="engine"><i></i><span id="engineTxt">Headline in plain HTML.</span></span></p>
+  </div>
+</footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = matchMedia('(max-width: 760px)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/* headline letters */
+const name = document.getElementById('name');
+let d = 0;
+for (const ln of name.querySelectorAll('.ln')) {
+  const t = ln.textContent; ln.textContent = '';
+  for (const c of t) { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--d', d++); s.textContent = c; s.setAttribute('aria-hidden', 'true'); ln.appendChild(s); }
+}
+
+/* rotating lede */
+const rot = [...document.querySelectorAll('.rot span')];
+let ri = 0;
+if (!reduce) setInterval(() => {
+  if (document.visibilityState !== 'visible') return;
+  const cur = rot[ri]; ri = (ri + 1) % rot.length; const nx = rot[ri];
+  cur.classList.remove('on'); cur.classList.add('out'); cur.setAttribute('aria-hidden', 'true');
+  nx.classList.remove('out'); nx.classList.add('on'); nx.removeAttribute('aria-hidden');
+  setTimeout(() => cur.classList.remove('out'), 800);
+}, 3000);
+
+/* reveal and count-up */
+const countUp = b => {
+  if (reduce) return;
+  const n = +b.dataset.count, suf = b.dataset.suffix || '', t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0) / 1400); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+const io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); for (const b of e.target.querySelectorAll('[data-count]')) countUp(b); }
+}, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* header, progress bar, index highlight, figure caption */
+const bar = document.getElementById('topbar'), prog = document.getElementById('progress'), figcap = document.getElementById('figcap');
+const tocLinks = [...document.querySelectorAll('.toc a')];
+const tocTargets = tocLinks.map(a => document.querySelector(a.getAttribute('href')));
+const capSecs = [...document.querySelectorAll('[data-cap]')];
+const absTop = el => el.getBoundingClientRect().top + scrollY;
+let lastCap = '';
+const onScrollUI = () => {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  bar.classList.toggle('solid', y > 40);
+  prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+  const mid = y + innerHeight * .35;
+  let on = -1; tocTargets.forEach((t, i) => { if (t && absTop(t) <= mid) on = i; });
+  tocLinks.forEach((a, i) => a.classList.toggle('on', i === on));
+  let cap = capSecs[0].dataset.cap; for (const s of capSecs) if (absTop(s) <= y + innerHeight * .5) cap = s.dataset.cap;
+  if (cap !== lastCap) { lastCap = cap; const [f, t] = cap.split('|'); figcap.textContent = ''; const b = document.createElement('b'); b.textContent = f; figcap.append(b, ' · ' + t); }
+};
+addEventListener('scroll', onScrollUI, { passive: true }); addEventListener('resize', onScrollUI); onScrollUI();
+
+/* cursor spotlight over the index */
+const idx = document.getElementById('content');
+if (fine && !reduce) idx.addEventListener('pointermove', e => { const r = idx.getBoundingClientRect(); idx.style.setProperty('--mx', (e.clientX - r.left) + 'px'); idx.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+
+/* 3D project ring */
+const ring = document.getElementById('ring'), stage = document.getElementById('stage');
+const N = ring.children.length; let ix = 0, angle = 0, drag = null, hover = false;
+const setRing = () => { if (!small) ring.style.transform = `translateZ(-310px) rotateY(${angle}deg)`; };
+const go = k => { ix += k; angle = -ix * 360 / N; setRing(); };
+document.getElementById('prev').onclick = () => go(-1);
+document.getElementById('next').onclick = () => go(1);
+stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } if (e.key === 'ArrowRight') { go(1); e.preventDefault(); } });
+for (const [ev, v] of [['pointerenter', true], ['pointerleave', false], ['focusin', true], ['focusout', false]]) stage.addEventListener(ev, () => hover = v);
+stage.addEventListener('pointerdown', e => { if (small) return; drag = { x: e.clientX, a: angle, moved: false }; ring.style.transition = 'none'; });
+addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 4) drag.moved = true; angle = drag.a + dx * 0.35; setRing(); });
+addEventListener('pointerup', () => {
+  if (!drag) return;
+  ring.style.transition = ''; ix = Math.round(-angle / (360 / N)); go(0);
+  const moved = drag.moved; drag = null;
+  if (moved) { const stop = ev => { ev.preventDefault(); ev.stopPropagation(); }; ring.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => ring.removeEventListener('click', stop, true), 60); }
+});
+setRing();
+if (!reduce && !small) setInterval(() => { if (!hover && !drag && document.visibilityState === 'visible') go(1); }, 4500);
+
+/* ---------- HTML-in-Canvas headline (progressive enhancement) ----------
+   Where the browser supports drawElementImage, the real <h1> moves into a
+   <canvas content="drawable"> and is painted as live, sliced bands that wave
+   in and react to the pointer. It stays real, selectable, accessible text.
+   Everywhere else the plain HTML headline is used. */
+const engine = document.getElementById('engine'), engineTxt = document.getElementById('engineTxt');
+const hicOK = typeof CanvasRenderingContext2D !== 'undefined' && 'drawElementImage' in CanvasRenderingContext2D.prototype;
+if (hicOK && !reduce) {
+  try {
+    const host = document.getElementById('nameHost');
+    const cv = document.createElement('canvas');
+    cv.id = 'hic';
+    cv.setAttribute('content', 'drawable');
+    cv.setAttribute('layoutsubtree', '');
+    name.setAttribute('drawable', '');
+    host.appendChild(cv);
+    cv.appendChild(name);
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0, dpr = 1, live = true, my = -1, energy = 1;
+    const t0 = performance.now();
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = host.clientWidth; H = name.offsetHeight + 24; cv.style.height = H + 'px'; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
+    size(); new ResizeObserver(size).observe(host);
+    host.addEventListener('pointermove', e => { my = e.clientY - host.getBoundingClientRect().top; energy = Math.min(1, energy + .08); });
+    host.addEventListener('pointerleave', () => { my = -1; });
+    const restore = () => { live = false; host.appendChild(name); name.removeAttribute('drawable'); name.style.transform = ''; cv.remove(); engine.classList.remove('on'); engineTxt.textContent = 'Rendered with WebGL'; };
+    const paint = () => {
+      const t = (performance.now() - t0) / 1000;
+      energy *= 0.985;
+      const amp = 26 * Math.max(energy, Math.max(0, 1 - t / 2.2));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      if (amp < 0.4) { const m = ctx.drawElementImage(name, 0, 0); if (m && typeof m.toString === 'function' && m.constructor && m.constructor.name === 'DOMMatrix') name.style.transform = m.toString(); return; }
+      const band = 6;
+      for (let y = 0; y < H; y += band) {
+        let off = Math.sin(y * 0.045 + t * 5) * amp;
+        if (my >= 0) off += Math.exp(-((y - my) ** 2) / 900) * 18 * Math.sign(Math.sin(t * 9 + y));
+        ctx.drawElementImage(name, 0, y, W, band, off, y, W, band);
+      }
+    };
+    cv.addEventListener('paint', () => { try { paint(); } catch (err) { restore(); } });
+    const loop = () => { if (!live) return; if (cv.requestPaint) cv.requestPaint(); else { try { paint(); } catch (err) { restore(); return; } } requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    engine.classList.add('on');
+    engineTxt.textContent = 'Headline drawn with HTML-in-Canvas';
+  } catch (err) { /* keep the plain headline */ }
+}
+
+
+/* ---------- WebGL particle scene ---------- */
+const canvas = document.getElementById('scene');
+let gl = null;
+try { gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) {}
+if (!gl) { canvas.style.background = 'radial-gradient(60% 60% at 70% 45%,#1b2a4a,#0e1116)'; engineTxt.textContent = engine.classList.contains('on') ? engineTxt.textContent : 'Static background'; }
+else try {
+  const COUNT = small ? 7000 : 16000;
+  const hex = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
+  const C = { blue: hex('#3d7bff'), sky: hex('#8db4ff'), white: hex('#eef3ff'), amber: hex('#ffb400'), red: hex('#ff4a3d'), green: hex('#1fd17f'), mint: hex('#9ef5c8') };
+  const mixc = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const P = [0, 1, 2, 3].map(() => new Float32Array(COUNT * 3)), K = [0, 1, 2, 3].map(() => new Float32Array(COUNT * 3));
+  const R = new Float32Array(COUNT);
+  const put = (f, i, p, c) => { P[f].set(p, i * 3); K[f].set(c, i * 3); };
+
+  // formation 0: sensor sphere with two orbit rings
+  for (let i = 0; i < COUNT; i++) {
+    R[i] = rnd();
+    if (i < COUNT * .74) {
+      const y = 1 - 2 * (i + .5) / (COUNT * .74), r = Math.sqrt(1 - y * y), th = i * 2.399963, s = 1.25 + gauss() * .015;
+      put(0, i, [Math.cos(th) * r * s, y * s, Math.sin(th) * r * s], mixc(C.blue, C.white, (y + 1) / 2 * .8));
+    } else {
+      const outer = rnd() < .5, a = rnd() * Math.PI * 2, rr = outer ? 2.25 : 1.85, tilt = outer ? .5 : -.35;
+      const x = Math.cos(a) * rr, z = Math.sin(a) * rr;
+      put(0, i, [x, z * Math.sin(tilt) + gauss() * .01, z * Math.cos(tilt)], outer ? C.amber : C.sky);
+    }
+  }
+  // formation 1: lidar scan rings over terrain, planned path, vehicle
+  const terr = (x, z) => .14 * Math.sin(1.3 * x) * Math.cos(1.1 * z) + .06 * Math.sin(3 * x + 2 * z)
+    + .55 * Math.exp(-((x - 1.1) ** 2 + (z + .6) ** 2) / .08) + .45 * Math.exp(-((x + .9) ** 2 + (z - .9) ** 2) / .06) + .35 * Math.exp(-((x - .2) ** 2 + (z - 1.5) ** 2) / .05);
+  for (let i = 0; i < COUNT; i++) {
+    const u = rnd();
+    if (u < .72) {
+      const k = Math.floor(rnd() * 28), r = .3 + k * .085 + gauss() * .004, a = rnd() * Math.PI * 2;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r, h = terr(x, z);
+      put(1, i, [x, -.55 + h, z], mixc(C.blue, C.white, Math.min(1, h * 1.6)));
+    } else if (u < .88) {
+      const t = rnd(), x = -2 + 3.9 * t, z = 1.5 * Math.sin(t * Math.PI * 1.25 - .7) - .1;
+      put(1, i, [x + gauss() * .012, -.5 + terr(x, z) * .2 + .06 + gauss() * .01, z + gauss() * .012], mixc(C.amber, C.white, rnd() * .3));
+    } else {
+      put(1, i, [(rnd() - .5) * .42, -.45 + rnd() * .2, (rnd() - .5) * .26], C.white);
+    }
+  }
+  // formation 2: forward-curve surface (tenor x trading day) with anomaly spikes
+  const D = 34, spikes = { 9: .31, 22: .68, 28: .15 };
+  for (let i = 0; i < COUNT; i++) {
+    const day = Math.floor(rnd() * D), u = rnd(), z = -1.6 + 3.2 * day / (D - 1), x = -2.2 + 4.4 * u;
+    let y = -.25 + .3 * Math.sin(u * Math.PI * 6 + .6) * (.75 + .25 * Math.sin(day * .35)) - .35 * (u - .5) + .05 * Math.sin(day * .8);
+    let col = mixc(C.amber, C.white, Math.max(0, Math.min(1, (y + .6) * .6)));
+    if (spikes[day] !== undefined && Math.abs(u - spikes[day]) < .06) { y += .5 * Math.exp(-((u - spikes[day]) ** 2) / .0012); col = C.red; }
+    put(2, i, [x, y + gauss() * .006, z], col);
+  }
+  // formation 3: agent network, orchestrator plus nine agents
+  const nodes = [[0, 0, 0]];
+  for (let k = 0; k < 9; k++) { const y = 1 - 2 * (k + .5) / 9, r = Math.sqrt(1 - y * y), th = k * 2.399963; nodes.push([Math.cos(th) * r * 1.6, y * 1.25, Math.sin(th) * r * 1.6]); }
+  const edges = []; for (let k = 1; k < 10; k++) edges.push([0, k]); for (let k = 1; k < 10; k++) edges.push([k, k % 9 + 1]); edges.push([2, 6], [4, 8]);
+  for (let i = 0; i < COUNT; i++) {
+    if (rnd() < .42) {
+      const k = Math.floor(rnd() * 10), n = nodes[k], s = k ? .11 : .2;
+      put(3, i, [n[0] + gauss() * s, n[1] + gauss() * s, n[2] + gauss() * s], k === 0 ? C.white : (k % 4 === 0 ? C.amber : C.green));
+    } else {
+      const e = edges[Math.floor(rnd() * edges.length)], a = nodes[e[0]], b = nodes[e[1]], t = rnd();
+      put(3, i, [a[0] + (b[0] - a[0]) * t + gauss() * .008, a[1] + (b[1] - a[1]) * t + gauss() * .008, a[2] + (b[2] - a[2]) * t + gauss() * .008], mixc(C.green, C.mint, rnd() * .4).map(v => v * .7));
+    }
+  }
+
+  const vs = `#version 300 es
+in vec3 p0,p1,p2,p3,c0,c1,c2,c3; in float r;
+uniform float uMix,uTime,uAspect,uSize,uShift,uDim; uniform vec2 uRot;
+out vec3 vC; out float vA;
+void main(){
+  float m=clamp(uMix,0.,3.); float fi=min(floor(m),2.); float f=m-fi;
+  float e=smoothstep(0.,1.,clamp((f-r*.35)/.65,0.,1.));
+  vec3 a,b,ca,cb;
+  if(fi<.5){a=p0;b=p1;ca=c0;cb=c1;}else if(fi<1.5){a=p1;b=p2;ca=c1;cb=c2;}else{a=p2;b=p3;ca=c2;cb=c3;}
+  vec3 p=mix(a,b,e);
+  float s=sin(e*3.14159);
+  p+=s*.45*vec3(sin(r*41.+uTime*1.1),cos(r*29.+uTime*1.3),sin(r*23.-uTime));
+  p+=.012*vec3(sin(uTime*.8+r*50.),cos(uTime*.7+r*70.),sin(uTime*.9+r*90.));
+  float ry=uTime*.07+uRot.x, rx=.3+uRot.y;
+  p=vec3(p.x*cos(ry)+p.z*sin(ry),p.y,-p.x*sin(ry)+p.z*cos(ry));
+  p=vec3(p.x,p.y*cos(rx)-p.z*sin(rx),p.y*sin(rx)+p.z*cos(rx));
+  float w=4.6-p.z;
+  gl_Position=vec4(p.x*1.9/uAspect+uShift*w,p.y*1.9,0.,w);
+  gl_PointSize=uSize*(.55+.9*fract(r*13.))/w;
+  vC=mix(ca,cb,e)*uDim; vA=.45+.55*fract(r*7.);
+}`;
+  const fs = `#version 300 es
+precision mediump float; in vec3 vC; in float vA; out vec4 o;
+void main(){ float l=length(gl_PointCoord-.5); float a=1.-smoothstep(0.,.5,l); a*=a; o=vec4(vC*a*vA,a); }`;
+  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  gl.bindVertexArray(gl.createVertexArray());
+  const attr = (nm, data, n) => { const loc = gl.getAttribLocation(prog, nm); if (loc < 0) return; const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 0, 0); };
+  P.forEach((a, k) => attr('p' + k, a, 3)); K.forEach((a, k) => attr('c' + k, a, 3)); attr('r', R, 1);
+  const U = n => gl.getUniformLocation(prog, n);
+  const uMix = U('uMix'), uTime = U('uTime'), uAspect = U('uAspect'), uSize = U('uSize'), uShift = U('uShift'), uDim = U('uDim'), uRot = U('uRot');
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(14 / 255, 17 / 255, 22 / 255, 1);
+
+  let W = innerWidth, H = innerHeight, dpr = 1;
+  let target = 0, mix = 0, dim = 1, dimT = 1, rotNow = [0, 0], rotT = [0, 0], time = 0, last = performance.now();
+  const draw = () => {
+    const wide = W > 900;
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(uMix, mix); gl.uniform1f(uTime, time); gl.uniform1f(uAspect, W / H);
+    gl.uniform1f(uSize, (wide ? 9 : 7) * dpr * Math.min(1.4, Math.max(.8, H / 900)));
+    gl.uniform1f(uShift, wide ? .42 : 0); gl.uniform1f(uDim, .8 * dim * (wide ? 1 : .6)); gl.uniform2f(uRot, rotNow[0], rotNow[1]);
+    gl.drawArrays(gl.POINTS, 0, COUNT);
+  };
+  const resize = () => { dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 2); W = innerWidth; H = innerHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); gl.viewport(0, 0, canvas.width, canvas.height); draw(); };
+
+  const secs = [...document.querySelectorAll('[data-scene]')];
+  const agents = document.getElementById('agents'), contact = document.getElementById('contact');
+  const sceneFromScroll = () => {
+    const mid = scrollY + innerHeight * .5;
+    const pts = secs.map(s => [s.offsetTop + s.offsetHeight / 2, +s.dataset.scene]);
+    let v = pts[0][1];
+    for (let k = 0; k < pts.length - 1; k++) {
+      const [y0, s0] = pts[k], [y1, s1] = pts[k + 1];
+      if (mid >= y0 && mid <= y1) { v = s0 + (s1 - s0) * (mid - y0) / (y1 - y0); break; }
+      if (mid > y1) v = s1;
+    }
+    // after the agents chapter the network stays and fades back behind the text
+    const agentsEnd = agents.offsetTop + agents.offsetHeight;
+    dimT = mid >= contact.offsetTop ? .8 : (mid > agentsEnd ? .38 : 1);
+    return Math.max(0, Math.min(3, v));
+  };
+  const onScroll = () => { target = sceneFromScroll(); if (reduce) { mix = target; dim = dimT; draw(); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  if (!reduce) addEventListener('pointermove', e => { rotT = [(e.clientX / innerWidth - .5) * .6, (e.clientY / innerHeight - .5) * .25]; }, { passive: true });
+
+  const frame = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (document.visibilityState === 'visible') {
+      time += dt;
+      mix += (target - mix) * Math.min(1, dt * 2.2);
+      dim += (dimT - dim) * Math.min(1, dt * 3);
+      rotNow[0] += (rotT[0] - rotNow[0]) * Math.min(1, dt * 2); rotNow[1] += (rotT[1] - rotNow[1]) * Math.min(1, dt * 2);
+      draw();
+    }
+    requestAnimationFrame(frame);
+  };
+  addEventListener('resize', () => { resize(); onScroll(); });
+  resize(); onScroll(); mix = target; dim = dimT; draw();
+  if (!reduce) requestAnimationFrame(frame);
+} catch (err) {
+  canvas.style.background = 'radial-gradient(60% 60% at 70% 45%,#1b2a4a,#0e1116)';
+}
+
+
+}
+</script>
+</body>
+</html>
