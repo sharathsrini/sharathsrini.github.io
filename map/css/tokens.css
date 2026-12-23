@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Project map tokens. Based on Helios by Sun Chuánqí (MIT licence).
+   ========================================================================== */
+
+:root,
+html[data-theme="oblivion"] {
+  --studio-bg: #080a0e;
+  --canvas-bg: #0b0e13;
+  --surface: #11151c;
+  --surface-focus: #161c26;
+  --surface-muted: #0e1218;
+
+  --fg: #f1f3f7;
+  --fg-secondary: #c5ccd8;
+  --fg-muted: #8b94a5;
+  --fg-invert: #0b0e13;
+
+  --border: #1d2430;
+  --border-strong: #323c4d;
+
+  --accent: #8db4ff;
+  --accent-rgb: 141, 180, 255;
+  --tension: #ffb400;
+  --tension-rgb: 255, 180, 0;
+  --inflow: #5fd3a6;
+  --inflow-rgb: 95, 211, 166;
+
+  --grid-rgb: 141, 160, 196;
+  --edge-dim: #1c2330;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --cam-opacity: 0.22;
+}
+
+html[data-theme="elite"] {
+  --studio-bg: #050403;
+  --canvas-bg: #080705;
+  --surface: #120f0b;
+  --surface-focus: #1b160f;
+  --surface-muted: #0d0b08;
+
+  --fg: #f6f0e6;
+  --fg-secondary: #c9bca7;
+  --fg-muted: #827460;
+  --fg-invert: #080705;
+
+  --border: #282016;
+  --border-strong: #4d3d28;
+
+  --accent: #ffb400;
+  --accent-rgb: 255, 180, 0;
+  --tension: #ff453a;
+  --tension-rgb: 255, 69, 58;
+  --inflow: #f5d08a;
+  --inflow-rgb: 245, 208, 138;
+
+  --grid-rgb: 222, 194, 150;
+  --edge-dim: #261f15;
+  --radius: 1px;
+  --radius-sm: 1px;
+}
+
+html[data-theme="nasapunk"] {
+  --studio-bg: #07080a;
+  --canvas-bg: #0b0c0f;
+  --surface: #14161b;
+  --surface-focus: #1b1e25;
+  --surface-muted: #0f1115;
+
+  --fg: #f7f7f3;
+  --fg-secondary: #b7bdc6;
+  --fg-muted: #767d87;
+  --fg-invert: #0b0c0f;
+
+  --border: #252932;
+  --border-strong: #444b59;
+
+  --accent: #5fd3a6;
+  --accent-rgb: 95, 211, 166;
+  --tension: #8db4ff;
+  --tension-rgb: 141, 180, 255;
+  --inflow: #cfd6e0;
+  --inflow-rgb: 207, 214, 224;
+
+  --grid-rgb: 205, 210, 220;
+  --edge-dim: #21252d;
+  --radius: 4px;
+  --radius-sm: 3px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--studio-bg);
+  color: var(--fg);
+  font-family:
+    "Avenir Next",
+    "Avenir",
+    "Nunito Sans",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+  accent-color: var(--accent);
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms {
+  font-family: "Material Symbols Rounded";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  flex-shrink: 0;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 300,
+    "GRAD" 0,
+    "opsz" 20;
+
+  &.is-filled {
+    font-variation-settings:
+      "FILL" 1,
+      "wght" 300,
+      "GRAD" 0,
+      "opsz" 20;
+  }
+}
+
+/* Project map additions */
+[hidden] { display: none !important; }
+.hud-brand a.title { color: inherit; text-decoration: none; }
+.credit-pill { text-decoration: none; color: var(--fg-muted); }
+.credit-pill:hover { color: var(--accent); }
+.credit-text { margin: 4px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--fg-secondary); }
+.credit-text a, .code-link { color: var(--accent); text-decoration: none; }
+.credit-text a:hover, .code-link:hover { text-decoration: underline; }
