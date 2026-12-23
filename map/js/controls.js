@@ -49,7 +49,7 @@ export function initControls({ state, dom, interaction, gesture, audio, onThemeC
   function syncTourUI() {
     dom.tourToggle.setAttribute("aria-pressed", String(state.tourEnabled));
     dom.tourIcon.textContent = state.tourEnabled ? "pause" : "play_arrow";
-    dom.tourLabel.textContent = state.tourEnabled ? "Auto pilot: ON" : "Auto pilot: OFF";
+    dom.tourLabel.textContent = state.tourEnabled ? "Guided tour: ON" : "Guided tour: OFF";
   }
 
   function syncLayoutButtons() {

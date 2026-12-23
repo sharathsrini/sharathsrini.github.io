@@ -40,10 +40,10 @@ export const KIND_GLYPHS = {
 };
 
 const DOMAINS = [
-  { id: "D1", deck: 0, label: "Robots", short: "Robots and vehicles", x: 145, y: 34 },
-  { id: "D2", deck: 1, label: "Perception", short: "Seeing the road", x: 365, y: 128 },
+  { id: "D1", deck: 0, label: "Robots", short: "Robots", x: 145, y: 34 },
+  { id: "D2", deck: 1, label: "Perception", short: "Perception", x: 365, y: 128 },
   { id: "D3", deck: 2, label: "Estimation", short: "Estimation and control", x: 235, y: 312 },
-  { id: "D4", deck: 3, label: "Data and ML", short: "Data and machine learning", x: 132, y: 522 },
+  { id: "D4", deck: 3, label: "Data and ML", short: "Data and ML", x: 132, y: 522 },
   { id: "D5", deck: 4, label: "Agents", short: "AI agents", x: 346, y: 626 },
 ];
 
@@ -59,7 +59,7 @@ const RAW_NODES = [
     precedent: "Infosys, 2017 to 2023 · Award for Excellence",
   },
   {
-    id: "RB-02", deck: 0, short: "5G Farm Robots", title: "Field Robots over Private 5G", kind: "RESEARCH", tension: false,
+    id: "RB-02", deck: 0, short: "Farm Robots", title: "Field Robots over Private 5G", kind: "RESEARCH", tension: false,
     x: 64, y: 146, v: [0.9, 0.62, 0.42, 0.2, 0.12],
     claim: "Two potato harvesters and a supply vehicle that swap crates in a test field, with a camera that sorts the crop.",
     factors: [["Multi-master ROS over 5G", 0.45], ["Vehicle coordination", 0.3], ["Crop-sorting camera model", 0.25]],
@@ -80,7 +80,7 @@ const RAW_NODES = [
     precedent: "Path-Planning-For-Autonomous-Vehicles", url: GH + "Path-Planning-For-Autonomous-Vehicles",
   },
   {
-    id: "RB-05", deck: 0, short: "ROS Capstone", title: "Capstone: ROS on a Real Car", kind: "PLATFORM", tension: false,
+    id: "RB-05", deck: 0, short: "Capstone", title: "Capstone: ROS on a Real Car", kind: "PLATFORM", tension: false,
     x: 244, y: 72, v: [0.88, 0.6, 0.38, 0.06, 0.08],
     claim: "With team Auto.io: waypoint following, traffic light detection and drive-by-wire, as ROS nodes on a real car.",
     factors: [["Waypoint following", 0.35], ["Traffic light classifier", 0.35], ["Drive-by-wire control", 0.3]],
@@ -88,14 +88,14 @@ const RAW_NODES = [
   },
   // Perception
   {
-    id: "PC-01", deck: 1, short: "Lane Finding", title: "Lane Finding", kind: "ALGORITHM", tension: false,
+    id: "PC-01", deck: 1, short: "Lane Lines", title: "Lane Finding", kind: "ALGORITHM", tension: false,
     x: 374, y: 76, v: [0.36, 0.92, 0.18, 0.08, 0.04],
     claim: "Canny edges and Hough lines find both lane lines in every frame of the test videos.",
     factors: [["Edge detection", 0.35], ["Region of interest", 0.3], ["Line averaging", 0.35]],
     precedent: "Lane-Detection-Using-Computer-Vision", url: GH + "Lane-Detection-Using-Computer-Vision",
   },
   {
-    id: "PC-02", deck: 1, short: "Car Detection", title: "Vehicle Detection", kind: "MODEL", tension: false,
+    id: "PC-02", deck: 1, short: "Find Cars", title: "Vehicle Detection", kind: "MODEL", tension: false,
     x: 336, y: 174, v: [0.34, 0.9, 0.56, 0.06, 0.04],
     claim: "HOG and colour features with a linear SVM, and a heat map that keeps real cars and drops one-off hits.",
     factors: [["HOG features", 0.4], ["Linear SVM", 0.3], ["Heat-map filtering", 0.3]],
@@ -116,7 +116,7 @@ const RAW_NODES = [
     precedent: "Semantic-Segmentation-for-Kitti-Dataset", url: GH + "Semantic-Segmentation-for-Kitti-Dataset",
   },
   {
-    id: "PC-05", deck: 1, short: "Learn to Steer", title: "Behavioural Cloning", kind: "MODEL", tension: false,
+    id: "PC-05", deck: 1, short: "Steer by CNN", title: "Behavioural Cloning", kind: "MODEL", tension: false,
     x: 406, y: 326, v: [0.6, 0.72, 0.82, 0.06, 0.04],
     claim: "A CNN that learned to steer by watching laps driven in a simulator, then drove the track itself.",
     factors: [["NVIDIA-style CNN", 0.4], ["Side-camera recovery data", 0.35], ["Simulator testing", 0.25]],
@@ -124,7 +124,7 @@ const RAW_NODES = [
   },
   // Estimation and control
   {
-    id: "EC-01", deck: 2, short: "Kalman Course", title: "Kalman Filter for Sensor Fusion", kind: "PLATFORM", tension: false,
+    id: "EC-01", deck: 2, short: "Kalman", title: "Kalman Filter for Sensor Fusion", kind: "PLATFORM", tension: false,
     x: 78, y: 314, v: [0.76, 0.16, 0.42, 0.18, 0.04],
     claim: "Predict, measure, correct: notebooks from 1D intuition to IMU plus GPS fusion. 156 stars.",
     factors: [["1D Gaussian intuition", 0.3], ["2D tracking", 0.35], ["IMU plus GPS fusion", 0.35]],
@@ -138,21 +138,21 @@ const RAW_NODES = [
     precedent: "Extended-Kalman-Filter-for-Sensor-Fusion", url: GH + "Extended-Kalman-Filter-for-Sensor-Fusion",
   },
   {
-    id: "EC-03", deck: 2, short: "Particle Filter", title: "Particle Filter", kind: "ALGORITHM", tension: false,
+    id: "EC-03", deck: 2, short: "Particles", title: "Particle Filter", kind: "ALGORITHM", tension: false,
     x: 112, y: 408, v: [0.88, 0.24, 0.24, 0.08, 0.04],
     claim: "A cloud of weighted guesses that localises a car on a landmark map within a metre.",
     factors: [["Motion prediction", 0.3], ["Landmark matching", 0.4], ["Resampling", 0.3]],
     precedent: "Particle-Filter", url: GH + "Particle-Filter",
   },
   {
-    id: "EC-04", deck: 2, short: "PID Steering", title: "PID Control", kind: "ALGORITHM", tension: false,
+    id: "EC-04", deck: 2, short: "PID Control", title: "PID Control", kind: "ALGORITHM", tension: false,
     x: 298, y: 398, v: [0.86, 0.08, 0.12, 0.06, 0.04],
     claim: "Two PID loops that steer a car round a track and hold its speed, tuned by hand term by term.",
     factors: [["Proportional", 0.4], ["Derivative damping", 0.4], ["Small integral", 0.2]],
     precedent: "PID-Control", url: GH + "PID-Control",
   },
   {
-    id: "EC-05", deck: 2, short: "EKF Playground", title: "All About Filters", kind: "ALGORITHM", tension: false,
+    id: "EC-05", deck: 2, short: "Python EKF", title: "All About Filters", kind: "ALGORITHM", tension: false,
     x: 388, y: 454, v: [0.78, 0.12, 0.3, 0.12, 0.04],
     claim: "A Python EKF that fuses odometry with noisy position fixes and beats raw GPS.",
     factors: [["Motion model", 0.35], ["Noisy GPS fixes", 0.3], ["Covariance tuning", 0.35]],
@@ -167,14 +167,14 @@ const RAW_NODES = [
   },
   // Data and machine learning
   {
-    id: "DM-01", deck: 3, short: "Market Checks", title: "Daily Market Data Checks", kind: "PIPELINE", tension: false,
+    id: "DM-01", deck: 3, short: "Data Checks", title: "Daily Market Data Checks", kind: "PIPELINE", tension: false,
     x: 198, y: 478, v: [0.04, 0.06, 0.78, 0.9, 0.36],
     claim: "Checks that read energy market data every day, flag values that look wrong and say why in plain words.",
     factors: [["Median and z-score rules", 0.4], ["Isolation forests", 0.3], ["Review app for analysts", 0.3]],
     precedent: "Infosys Strategic Technology Group · Snowflake",
   },
   {
-    id: "DM-02", deck: 3, short: "Warehouse Move", title: "Oracle to Snowflake Migration", kind: "PIPELINE", tension: false,
+    id: "DM-02", deck: 3, short: "Snowflake", title: "Oracle to Snowflake Migration", kind: "PIPELINE", tension: false,
     x: 278, y: 536, v: [0.02, 0.02, 0.24, 0.96, 0.12],
     claim: "A large reporting database moved from Oracle to Snowflake and dbt, with the reports checked line by line.",
     factors: [["SQL conversion", 0.4], ["dbt models", 0.35], ["Report reconciliation", 0.25]],
@@ -188,7 +188,7 @@ const RAW_NODES = [
     precedent: "Time-Series-Analysis", url: GH + "Time-Series-Analysis",
   },
   {
-    id: "DM-04", deck: 3, short: "Protein Atlas", title: "Human Protein Atlas", kind: "MODEL", tension: false,
+    id: "DM-04", deck: 3, short: "Cell Images", title: "Human Protein Atlas", kind: "MODEL", tension: false,
     x: 74, y: 636, v: [0.02, 0.7, 0.88, 0.12, 0.04],
     claim: "Multi-label classification of where proteins sit in cells, from four-channel microscope images.",
     factors: [["Transfer learning", 0.4], ["Multi-label output", 0.35], ["Four-channel input", 0.25]],
@@ -203,7 +203,7 @@ const RAW_NODES = [
   },
   // AI agents
   {
-    id: "AG-01", deck: 4, short: "Invoice Agents", title: "Agentic Invoice Auditor", kind: "PLATFORM", tension: false,
+    id: "AG-01", deck: 4, short: "Invoices", title: "Agentic Invoice Auditor", kind: "PLATFORM", tension: false,
     x: 406, y: 552, v: [0.02, 0.3, 0.46, 0.56, 0.96],
     claim: "LangGraph agents that read, translate and check invoices against an ERP, and hand doubtful ones to a person.",
     factors: [["Multi-agent graph", 0.4], ["Retrieval over invoices", 0.3], ["Human review step", 0.3]],
@@ -217,21 +217,21 @@ const RAW_NODES = [
     precedent: "Temi-Sap-Control", url: GH + "Temi-Sap-Control",
   },
   {
-    id: "AG-03", deck: 4, short: "Business Agents", title: "Agents for Business Systems", kind: "PLATFORM", tension: false,
+    id: "AG-03", deck: 4, short: "SAP Agents", title: "Agents for Business Systems", kind: "PLATFORM", tension: false,
     x: 414, y: 666, v: [0.04, 0.06, 0.34, 0.62, 0.94],
     claim: "Agents that look things up in SAP, ServiceNow and company files, with a person approving anything that costs money.",
     factors: [["Tool use across systems", 0.4], ["Retrieval", 0.3], ["Approval steps", 0.3]],
     precedent: "Infosys Strategic Technology Group",
   },
   {
-    id: "AG-04", deck: 4, short: "ROS 2 Tuning", title: "Agents that Tune ROS 2", kind: "RESEARCH", tension: false,
+    id: "AG-04", deck: 4, short: "ROS Tuner", title: "Agents that Tune ROS 2", kind: "RESEARCH", tension: false,
     x: 312, y: 696, v: [0.84, 0.18, 0.4, 0.08, 0.86],
     claim: "Research on agents that adjust a robot's ROS 2 settings, submitted as a paper in 2026.",
     factors: [["Robot configuration", 0.4], ["Agent reasoning", 0.35], ["Evaluation in simulation", 0.25]],
     precedent: "Paper submitted, 2026",
   },
   {
-    id: "AG-05", deck: 4, short: "Ask in English", title: "Questions to SQL and Charts", kind: "APP", tension: false,
+    id: "AG-05", deck: 4, short: "Text to SQL", title: "Questions to SQL and Charts", kind: "APP", tension: false,
     x: 236, y: 742, v: [0.02, 0.04, 0.3, 0.84, 0.86],
     claim: "Plain questions turned into SQL and charts, built for an internal makeathon.",
     factors: [["Question to SQL", 0.45], ["Chart choice", 0.3], ["Answer checks", 0.25]],

@@ -159,3 +159,7 @@ body {
 .credit-text { margin: 4px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--fg-secondary); }
 .credit-text a, .code-link { color: var(--accent); text-decoration: none; }
 .credit-text a:hover, .code-link:hover { text-decoration: underline; }
+/* Room for full project names in the compact tags */
+.sem-node .layer-tag > .micro-basis { display: none; }
+.sem-node .layer-tag { padding: 0 7px; gap: 5px; }
+.sem-node .layer-tag .tag-short { font-size: 11px; letter-spacing: 0; }
