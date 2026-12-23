@@ -97,7 +97,7 @@ export function createRevealEngine() {
       push(tracks.t4, makeTextTrack(row.querySelector(".cj-mech"), d + 30, 185));
       push(tracks.t4, makeNumTrack(row.querySelector(".cj-metrics"), d + 15, 265));
     });
-    push(tracks.t4, makeTextTrack(el.querySelector(".full-foot > span:first-child"), 100, 175));
+    push(tracks.t4, makeTextTrack(el.querySelector(".full-foot > span:first-child a") || el.querySelector(".full-foot > span:first-child"), 100, 175));
 
     el.querySelectorAll(".full-peers-section, .full-2hop-section").forEach((sec, s) => {
       const base = s * 45;
