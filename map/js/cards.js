@@ -6,6 +6,19 @@
 import { BASIS, KIND_GLYPHS, cosineSim } from "./data.js";
 import { isSpectra, supportsBasisSort } from "./layouts.js";
 
+function codeLinksHtml(n, fallback) {
+  if (n.links) {
+    return n.links.map(([label, href], i) => `<a class="code-link" href="${href}" target="_blank" rel="noopener">${i === 0 ? "Code: " : ""}${label} ↗</a>`).join(" · ");
+  }
+  if (n.url) return `<a class="code-link" href="${n.url}" target="_blank" rel="noopener">Code: ${n.precedent} ↗</a>`;
+  return fallback;
+}
+
+function badgesHtml(n) {
+  if (!n.badges || !n.badges.length) return "";
+  return `<div class="c-badges">${n.badges.map((b) => `<span class="c-badge mono">★ ${b}</span>`).join("")}</div>`;
+}
+
 export function mountScene(dom, graph, reveal, actions) {
   const { domains, nodes, edges, inDeg, outDeg } = graph;
   dom.domainLayer.innerHTML = "";
@@ -86,7 +99,7 @@ export function mountScene(dom, graph, reveal, actions) {
       <div class="layer-tag">
         ${KIND_GLYPHS[n.kind]}
         <span class="tag-code mono">${n.id}</span>
-        <span class="tag-short">${n.short}</span>
+        <span class="tag-short">${n.short}${n.badges ? ' <span class="tag-star" aria-label="award">★</span>' : ""}</span>
         <span class="tag-full-title">${n.title}</span>
         <span class="tag-kind mono">${n.kind}</span>
         <span class="tag-eq mono">${n.basisEq}</span>
@@ -109,6 +122,7 @@ export function mountScene(dom, graph, reveal, actions) {
         <h3 class="c-title">${n.title}</h3>
         <div class="c-dom-axis mono">${BASIS[n.domIdx].sym} ${BASIS[n.domIdx].code} · ${n.v[n.domIdx].toFixed(2)}</div>
         <p class="c-claim">${n.claim}</p>
+          ${badgesHtml(n)}
         <div class="basis-panel">
           <div class="basis-head mono">
             <span>SKILL MIX</span>
@@ -133,7 +147,7 @@ export function mountScene(dom, graph, reveal, actions) {
             <div class="c-peers-list">${buildBasisPeersHtml(n, graph, 2)}</div>
           </div>
           <div class="c-foot mono">
-            <span>${n.url ? `<a class="code-link" href="${n.url}" target="_blank" rel="noopener">Code: ${n.precedent} ↗</a>` : n.precedent}</span>
+            <span>${codeLinksHtml(n, n.precedent)}</span>
             <span class="c-deg">←${inDeg.get(n.id)} · ${outDeg.get(n.id)}→</span>
           </div>
         </div>
@@ -183,7 +197,7 @@ export function mountScene(dom, graph, reveal, actions) {
             </div>
           </div>
           <div class="full-foot mono">
-            <span>${n.url ? `<a class="code-link" href="${n.url}" target="_blank" rel="noopener">Code: ${n.precedent} ↗</a>` : `Where: ${n.precedent}`}</span>
+            <span>${codeLinksHtml(n, `Where: ${n.precedent}`)}</span>
             <span>SCROLL OUT OR PRESS ESC TO RETURN</span>
           </div>
         </div>

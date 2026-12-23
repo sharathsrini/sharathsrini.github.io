@@ -200,10 +200,10 @@ export function stepPhysics({ dt, nowMs, viewW, viewH, targets, contentBounds, s
     if (!inSpectra) {
       const peerScale = 1 + Math.min(0.28, Math.max(0, relZoom - 1.05) * 0.16);
       let wBox = 106 + (282 * peerScale - 106) * Math.pow(n.detail, 0.9);
-      let hBox = 26 + (238 * peerScale - 26) * Math.pow(n.detail, 1.1);
+      let hBox = 24 + (238 * peerScale - 24) * Math.pow(n.detail, 1.1);
       if (isImmersing) {
         const baseW = Math.max(wBox, 106 + 176 * Math.pow(n.detail, 0.9));
-        const baseH = Math.max(hBox, 26 + 212 * Math.pow(n.detail, 1.1));
+        const baseH = Math.max(hBox, 24 + 212 * Math.pow(n.detail, 1.1));
         wBox = Math.max(wBox, baseW + (viewW - baseW) * sizeBlend);
         hBox = Math.max(hBox, baseH + (viewH - baseH) * sizeBlend);
       }

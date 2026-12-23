@@ -5,16 +5,16 @@
 import { TOUR_PATH, WORLD_H, WORLD_W } from "./data.js";
 
 export const SUNBURST_RINGS = [
-  [134, 152, "1 Hop · Direct"],
-  [198, 266, "2 Hops · Indirect"],
-  [206, 344, "3 Hops · Peripheral"],
+  [190, 210, "1 Hop · Direct"],
+  [270, 360, "2 Hops · Indirect"],
+  [320, 500, "3 Hops · Peripheral"],
 ];
 
 export const GRID_COLS = 3;
-export const GRID_COL_W = 148;
-export const GRID_ROW_H = 82;
-export const GRID_START_X = 92;
-export const GRID_START_Y = 64;
+export const GRID_COL_W = 230;
+export const GRID_ROW_H = 62;
+export const GRID_START_X = 130;
+export const GRID_START_Y = 56;
 
 export const SPECTRA_BASE_H = 19;
 export const SPECTRA_GAP = 3;
