@@ -784,6 +784,8 @@ export function createInteractionController({ state, dom, scene, graph, reveal, 
   };
 
   viewport.addEventListener("pointerdown", (e) => {
+    // Let links to a project's code open normally instead of starting a drag.
+    if (e.target?.closest?.("a.code-link")) return;
     const x = e.clientX - state.view.left;
     const y = e.clientY - state.view.top;
 

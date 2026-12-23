@@ -163,3 +163,4 @@ body {
 .sem-node .layer-tag > .micro-basis { display: none; }
 .sem-node .layer-tag { padding: 0 7px; gap: 5px; }
 .sem-node .layer-tag .tag-short { font-size: 11px; letter-spacing: 0; }
+.code-link { position: relative; z-index: 2; pointer-events: auto; color: var(--accent) !important; }
