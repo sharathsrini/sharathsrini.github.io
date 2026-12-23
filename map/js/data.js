@@ -44,8 +44,8 @@ const DOMAINS = [
   { id: "D2", deck: 1, label: "Perception", short: "Perception", x: 96, y: 240 },
   { id: "D3", deck: 2, label: "Estimation", short: "Estimation and control", x: 96, y: 406 },
   { id: "D4", deck: 3, label: "Data and ML", short: "Data and ML", x: 96, y: 572 },
-  { id: "D6", deck: 5, label: "Energy", short: "Energy markets", x: 96, y: 692 },
   { id: "D5", deck: 4, label: "Agents", short: "AI agents", x: 96, y: 858 },
+  { id: "D6", deck: 5, label: "Energy", short: "Energy markets", x: 96, y: 692 },
   { id: "D7", deck: 6, label: "Apps", short: "Apps", x: 96, y: 1024 },
 ];
 
