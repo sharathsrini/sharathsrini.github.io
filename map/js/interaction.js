@@ -4,7 +4,7 @@
 // semantic zoom (wheel, presets & independent Zoom Mouse), and layout state.
 // =========================================================================
 
-import { WORLD_H, WORLD_W } from "./data.js";
+import { IS_NARROW, WORLD_H, WORLD_W } from "./data.js";
 import {
   GRID_COLS,
   GRID_COL_W,
@@ -43,6 +43,7 @@ export function createInteractionController({ state, dom, scene, graph, reveal, 
   let pressedButton = null;
   let hoveredGestureBtn = null;
   let panPending = false;
+  let pressIsTouch = false;
   let panStartPtr = { x: 0, y: 0 };
   let dragLastPtr = { x: 0, y: 0 };
   let activeDragThreshold = MOUSE_DRAG_THRESHOLD;
@@ -128,11 +129,17 @@ export function createInteractionController({ state, dom, scene, graph, reveal, 
 
   function fitWorld(immediate = false) {
     const v = syncViewRect();
-    const s = Math.min((v.width - 36) / WORLD_W, (v.height - 36) / WORLD_H);
+    // On phones the map fits the width and scrolls down; elsewhere it fits the whole screen.
+    // Short or narrow screens (phones, landscape phones) would shrink the cards until they overlap.
+    let s = IS_NARROW ? Math.min((v.width - 24) / WORLD_W, 1.15) : Math.min((v.width - 36) / WORLD_W, (v.height - 36) / WORLD_H);
+    state.scrollMode = IS_NARROW || s < 0.58;
+    if (state.scrollMode && !IS_NARROW) s = Math.min((v.width - 36) / WORLD_W, 1);
+    const hint = document.getElementById("map-hint");
+    if (hint) hint.textContent = state.scrollMode ? "TAP A CARD · DRAG OR SCROLL TO MOVE · PINCH TO ZOOM" : "SCROLL OR PINCH TO ZOOM · CLICK A CARD · DRAG TO PAN";
     state.cam.baseScale = s;
     state.cam.targetZoom = s;
     state.cam.targetPanX = isSpectra(state.layout) ? 0 : (v.width - WORLD_W * s) / 2;
-    state.cam.targetPanY = isSpectra(state.layout) ? 0 : (v.height - WORLD_H * s) / 2;
+    state.cam.targetPanY = isSpectra(state.layout) ? 0 : state.scrollMode ? 8 : (v.height - WORLD_H * s) / 2;
     if (immediate) {
       state.cam.zoom = state.cam.targetZoom;
       state.cam.panX = state.cam.targetPanX;
@@ -318,6 +325,16 @@ export function createInteractionController({ state, dom, scene, graph, reveal, 
         if (Math.hypot(x - state.dragStartPtr.x, y - state.dragStartPtr.y) > 28) pressedButton = null;
         return;
       }
+      // On phones a finger drag that starts on a card scrolls the map instead of moving the card.
+      if (state.dragNode && state.scrollMode && pressIsTouch && Math.hypot(x - state.dragStartPtr.x, y - state.dragStartPtr.y) > 8) {
+        nodeEls.get(state.dragNode.id)?.classList.remove("is-dragging");
+        state.dragNode = null;
+        state.dragMoved = false;
+        state.panning = true;
+        state.lockedNodeId = null;
+        state.panLast = { x, y };
+        viewport.classList.add("is-panning");
+      }
       if (state.dragNode) return updateNodeDrag(x, y, source);
 
       if (panPending && Math.hypot(x - panStartPtr.x, y - panStartPtr.y) >= (source === "gesture" ? GESTURE_PAN_THRESHOLD : 0)) {
@@ -349,6 +366,7 @@ export function createInteractionController({ state, dom, scene, graph, reveal, 
   function beginPress(x, y, source, { targetEl = null, forcePan = false, isTouch = false } = {}) {
     if (state.activePressSource && state.activePressSource !== source) return false;
     activeDragThreshold = source === "gesture" ? GESTURE_DRAG_THRESHOLD : isTouch ? TOUCH_DRAG_THRESHOLD : MOUSE_DRAG_THRESHOLD;
+    pressIsTouch = isTouch;
 
     const hitEl = targetEl || document.elementFromPoint(state.view.left + x, state.view.top + y);
     const hitBtn = hitEl ? hitEl.closest("button") : null;
@@ -920,6 +938,12 @@ export function createInteractionController({ state, dom, scene, graph, reveal, 
     "wheel",
     (e) => {
       e.preventDefault();
+      // When the map is taller than the screen, scrolling moves it up and down; pinch or Ctrl zooms.
+      if (state.scrollMode && !e.ctrlKey && !isSpectra(state.layout) && state.fullBlend < 0.05) {
+        state.cam.panY -= e.deltaY;
+        state.cam.targetPanY = state.cam.panY;
+        return;
+      }
       const factor = Math.exp(-e.deltaY * (e.ctrlKey ? 0.008 : 0.0017));
       const hitNode = e.target.closest ? e.target.closest(".sem-node") : null;
       zoomAt(e.clientX - state.view.left, e.clientY - state.view.top, factor, "mouse", hitNode ? hitNode.dataset.id : null);

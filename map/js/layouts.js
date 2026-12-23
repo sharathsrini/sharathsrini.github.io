@@ -2,18 +2,19 @@
 // Pure Spatial Layout Engines, Spectra Rail Geometry & Camera Bounds
 // =========================================================================
 
-import { TOUR_PATH, WORLD_H, WORLD_W } from "./data.js";
+import { IS_NARROW, TOUR_PATH, WORLD_H, WORLD_W } from "./data.js";
 
+const RING_K = IS_NARROW ? 0.58 : 1;
 export const SUNBURST_RINGS = [
-  [190, 210, "1 Hop · Direct"],
-  [270, 360, "2 Hops · Indirect"],
-  [320, 500, "3 Hops · Peripheral"],
+  [190 * RING_K, 210, "1 Hop · Direct"],
+  [270 * RING_K, 360, "2 Hops · Indirect"],
+  [320 * RING_K, 500, "3 Hops · Peripheral"],
 ];
 
-export const GRID_COLS = 3;
-export const GRID_COL_W = 230;
-export const GRID_ROW_H = 62;
-export const GRID_START_X = 130;
+export const GRID_COLS = IS_NARROW ? 2 : 3;
+export const GRID_COL_W = IS_NARROW ? 216 : 230;
+export const GRID_ROW_H = IS_NARROW ? 48 : 62;
+export const GRID_START_X = IS_NARROW ? 112 : 130;
 export const GRID_START_Y = 56;
 
 export const SPECTRA_BASE_H = 19;
@@ -219,7 +220,8 @@ export function computeBoundedPan(panX, panY, z, baseScale, layout, viewW, viewH
 
   const outX = relZ <= 1.03 || contentW <= viewW - pad * 2 ? idealX : clamp(panX, viewW - pad - bounds.maxX * z, pad - bounds.minX * z);
 
-  const outY = relZ <= 1.03 || contentH <= viewH - pad * 2 ? idealY : clamp(panY, viewH - pad - bounds.maxY * z, pad - bounds.minY * z);
+  // Content taller than the screen (the phone layout) can be scrolled even at the starting zoom.
+  const outY = contentH <= viewH - pad * 2 ? idealY : clamp(panY, viewH - pad - bounds.maxY * z, pad - bounds.minY * z);
 
   return { panX: outX, panY: outY, idealX, idealY };
 }

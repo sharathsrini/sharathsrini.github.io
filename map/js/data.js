@@ -3,8 +3,10 @@
 // Data model and glyphs from Helios by Sun Chuánqí (MIT licence, see LICENSE).
 // =========================================================================
 
-export const WORLD_W = 720;
-export const WORLD_H = 1104;
+// Phones in portrait get a two-column layout that scrolls; wider screens get three columns.
+export const IS_NARROW =
+  typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 600px)").matches;
+export const WORLD_W = IS_NARROW ? 440 : 720;
 
 export const LAYOUTS = ["constellation", "sunburst", "grid", "spectra"];
 export const LAYOUT_NAMES = {
@@ -166,6 +168,30 @@ const EDGES = [
   ["AP-02", "AP-01", "led to", 0.6, "iOS skills"],
   ["AP-02", "AG-02", "shares", 0.45, "mobile apps"],
 ];
+
+function layoutForNarrow() {
+  const cols = [112, 328];
+  const ROW = 46;
+  const HEAD = 28;
+  let y = 28;
+  const bands = [...DOMAINS].sort((a, b) => a.y - b.y);
+  for (const d of bands) {
+    d.x = 120;
+    d.y = y;
+    y += HEAD;
+    const members = RAW_NODES.filter((n) => n.deck === d.deck);
+    members.forEach((n, k) => {
+      const r = Math.floor(k / 2);
+      const c = k % 2;
+      n.x = Math.round(cols[c] + 10 * Math.sin(k * 2.3 + d.deck * 1.7));
+      n.y = Math.round(y + r * ROW + 3 * Math.cos(k * 1.9 + d.deck));
+    });
+    y += Math.ceil(members.length / 2) * ROW;
+  }
+  return y + 6;
+}
+
+export const WORLD_H = IS_NARROW ? layoutForNarrow() : 1104;
 
 export function createGraphData() {
   const nodes = RAW_NODES.map((raw) => ({
