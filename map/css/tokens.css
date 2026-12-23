@@ -165,7 +165,7 @@ body {
 .sem-node .layer-tag .tag-short { font-size: 11px; letter-spacing: 0; }
 .code-link { position: relative; z-index: 2; pointer-events: auto; color: var(--accent) !important; }
 /* Awards on cards */
-.c-badges { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 2px; }
+.c-badges { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; }
 .c-badge { font-size: 9px; letter-spacing: 0.02em; color: var(--tension); border: 1px solid rgba(var(--tension-rgb), 0.45); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
 .tag-star { color: var(--tension); font-size: 10px; }
 .credit-text .awards { margin: 8px 0 0; padding-left: 16px; }

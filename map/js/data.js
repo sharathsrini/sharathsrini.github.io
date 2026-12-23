@@ -40,18 +40,18 @@ export const KIND_GLYPHS = {
 };
 
 const DOMAINS = [
-  { id: "D1", deck: 0, label: "Robots", short: "Robots", x: 96, y: 28 },
-  { id: "D2", deck: 1, label: "Perception", short: "Perception", x: 96, y: 240 },
-  { id: "D3", deck: 2, label: "Estimation", short: "Estimation and control", x: 96, y: 406 },
-  { id: "D4", deck: 3, label: "Data and ML", short: "Data and ML", x: 96, y: 572 },
-  { id: "D5", deck: 4, label: "Agents", short: "AI agents", x: 96, y: 858 },
-  { id: "D6", deck: 5, label: "Energy", short: "Energy markets", x: 96, y: 692 },
-  { id: "D7", deck: 6, label: "Apps", short: "Apps", x: 96, y: 1024 },
+  { id: "D1", deck: 0, label: "Robots", short: "Robots", x: 150, y: 28 },
+  { id: "D2", deck: 1, label: "Perception", short: "Perception", x: 150, y: 240 },
+  { id: "D3", deck: 2, label: "Estimation", short: "Estimation and control", x: 150, y: 406 },
+  { id: "D4", deck: 3, label: "Data and ML", short: "Data and ML", x: 150, y: 572 },
+  { id: "D5", deck: 4, label: "Agents", short: "AI agents", x: 150, y: 858 },
+  { id: "D6", deck: 5, label: "Energy", short: "Energy markets", x: 150, y: 692 },
+  { id: "D7", deck: 6, label: "Apps", short: "Apps", x: 150, y: 1024 },
 ];
 
 const RAW_NODES = [
   // Robots
-  { id: "RB-01", deck: 0, short: "AV Stack", title: "Autonomous Vehicle Platform", kind: "PLATFORM", tension: false, x: 118, y: 60, v: [0.96, 0.42, 0.3, 0.22, 0.1], claim: "One autonomy stack that made tow trucks, forklifts, golf carts and warehouse robots drive themselves on real sites.", factors: [["Laser-scan localisation", 0.4], ["Route planning and steering", 0.35], ["Fleet management link", 0.25]], precedent: "Infosys, 2017 to 2023 · Award for Excellence", badges: ["Infosys Award for Excellence"] },
+  { id: "RB-01", deck: 0, short: "AV Stack", title: "Autonomous Vehicle Platform", kind: "PLATFORM", tension: false, x: 118, y: 60, v: [0.96, 0.42, 0.3, 0.22, 0.1], claim: "One autonomy stack that made tow trucks, forklifts, golf carts and warehouse robots drive themselves on real sites.", factors: [["Laser-scan localisation", 0.4], ["Route planning and steering", 0.35], ["Fleet management link", 0.25]], precedent: "Infosys, 2017 to 2023 · ★ Award for Excellence", badges: ["Infosys Award for Excellence"] },
   { id: "RB-02", deck: 0, short: "Farm Robots", title: "Field Robots over Private 5G", kind: "RESEARCH", tension: false, x: 357, y: 55, v: [0.9, 0.62, 0.42, 0.2, 0.12], claim: "Two potato harvesters and a supply vehicle that swap crates in a test field, with a camera that sorts the crop.", factors: [["Multi-master ROS over 5G", 0.45], ["Vehicle coordination", 0.3], ["Crop-sorting camera model", 0.25]], precedent: "Infosys, 2022 to 2023" },
   { id: "RB-03", deck: 0, short: "ROS 2 Rover", title: "Research Rover on ROS 2", kind: "RESEARCH", tension: false, x: 566, y: 53, v: [0.94, 0.5, 0.46, 0.1, 0.5], claim: "A rover built from scratch on ROS 2 and Jetson, tried in Isaac Sim first, that takes spoken instructions.", factors: [["Mapping and localisation", 0.4], ["Simulation first in Isaac Sim", 0.35], ["Voice instructions", 0.25]], precedent: "Infosys Strategic Technology Group, 2025 to 2026" },
   { id: "RB-04", deck: 0, short: "Hybrid A*", title: "Hybrid A* Path Planner", kind: "ALGORITHM", tension: false, x: 171, y: 105, v: [0.92, 0.12, 0.2, 0.08, 0.06], claim: "Drivable paths for a car-like robot around walls, checked against its full footprint on every push.", factors: [["Search over heading and position", 0.45], ["Bicycle-model motion", 0.3], ["Footprint collision check", 0.25]], precedent: "Path-Planning-For-Autonomous-Vehicles", url: "https://github.com/sharathsrini/Path-Planning-For-Autonomous-Vehicles" },

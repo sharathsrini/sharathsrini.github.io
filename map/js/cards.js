@@ -122,7 +122,6 @@ export function mountScene(dom, graph, reveal, actions) {
         <h3 class="c-title">${n.title}</h3>
         <div class="c-dom-axis mono">${BASIS[n.domIdx].sym} ${BASIS[n.domIdx].code} · ${n.v[n.domIdx].toFixed(2)}</div>
         <p class="c-claim">${n.claim}</p>
-          ${badgesHtml(n)}
         <div class="basis-panel">
           <div class="basis-head mono">
             <span>SKILL MIX</span>
@@ -152,6 +151,7 @@ export function mountScene(dom, graph, reveal, actions) {
           </div>
         </div>
         <div class="c-full">
+          ${badgesHtml(n)}
           <div class="full-body">
             <div class="full-col">
               <div class="full-section">
