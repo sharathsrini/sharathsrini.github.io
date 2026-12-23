@@ -381,6 +381,6 @@ function collectDom() {
 
 // The phone layout is chosen when the page loads, so reload when the screen crosses the phone width.
 if (typeof window.matchMedia === "function") {
-  const narrowQuery = window.matchMedia("(max-width: 600px)");
+  const narrowQuery = window.matchMedia("(max-width: 600px), (max-height: 520px)");
   narrowQuery.addEventListener?.("change", () => window.location.reload());
 }

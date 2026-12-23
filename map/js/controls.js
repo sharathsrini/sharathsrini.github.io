@@ -110,7 +110,7 @@ export function initControls({ state, dom, interaction, gesture, audio, onThemeC
     onThemeChange(name);
   }
 
-  const mobileMq = window.matchMedia("(max-width: 820px)");
+  const mobileMq = window.matchMedia("(max-width: 820px), (max-height: 520px)");
 
   function setMobileRailOpen(on) {
     const open = Boolean(on && mobileMq.matches);

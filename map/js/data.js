@@ -5,7 +5,7 @@
 
 // Phones in portrait get a two-column layout that scrolls; wider screens get three columns.
 export const IS_NARROW =
-  typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 600px)").matches;
+  typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 600px), (max-height: 520px)").matches;
 export const WORLD_W = IS_NARROW ? 440 : 720;
 
 export const LAYOUTS = ["constellation", "sunburst", "grid", "spectra"];

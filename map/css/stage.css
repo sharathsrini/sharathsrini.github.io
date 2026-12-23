@@ -17,6 +17,7 @@
   position: relative;
   height: min(calc(100dvh - 32px), 960px);
   aspect-ratio: 3 / 4;
+  min-width: min(560px, calc(100vw - 310px));
   max-width: calc(100vw - 310px);
   background: var(--canvas-bg);
   border: 1px solid var(--border-strong);
