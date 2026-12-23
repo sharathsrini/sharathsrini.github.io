@@ -219,9 +219,10 @@ footer p{margin:0;line-height:1.6}
   .card{position:relative;flex:0 0 84%;transform:none;scroll-snap-align:start;min-height:290px;backface-visibility:visible;-webkit-backface-visibility:visible}
   .ctrl{display:none}
   .archive td.l,.archive th.l{display:none}
-  .rot span{white-space:normal}.rot{height:3em}
+  .rot span{white-space:normal}.rot{display:grid;height:auto;min-height:1.5em}
   .tools b{display:block}
 }
+@media (max-width:420px){header .mark i{display:none}header nav{gap:14px}}
 @media (hover:none){.list:hover>li{opacity:1}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -247,7 +248,7 @@ footer p{margin:0;line-height:1.6}
     <a class="opt" href="#stack">Stack</a>
     <a class="opt" href="#work">Work</a>
     <a href="#projects">Projects</a>
-    <a class="opt" href="map/">Map</a>
+    <a href="map/">Map</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
