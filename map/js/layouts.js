@@ -77,9 +77,11 @@ export function computeLayoutTargets(state, graph) {
           });
         } else {
           const ang = (i / len) * Math.PI * 2 - Math.PI / 2 + phases[rIdx];
+          // With many cards on one ring, alternate two radii so the labels don't pile up.
+          const k = len > 14 && i % 2 ? 0.8 : 1;
           targets.set(id, {
-            wx: cx + Math.cos(ang) * rx,
-            wy: cy + Math.sin(ang) * ry,
+            wx: cx + Math.cos(ang) * rx * k,
+            wy: cy + Math.sin(ang) * ry * k,
             listRow: false,
             ring: rIdx + 1,
           });
