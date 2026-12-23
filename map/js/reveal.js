@@ -46,7 +46,7 @@ export function createRevealEngine() {
       push(tracks.t3, makeBarTrack(row.querySelector(".f-bar > i"), d + 15, 280));
       push(tracks.t3, makeNumTrack(row.querySelector(".f-wt"), d + 15, 280));
     });
-    push(tracks.t3, makeTextTrack(el.querySelector(".c-foot > span:first-child"), 55, 165));
+    push(tracks.t3, makeTextTrack(el.querySelector(".c-foot > span:first-child a") || el.querySelector(".c-foot > span:first-child"), 55, 165));
     push(tracks.t3, makeNumTrack(el.querySelector(".c-foot .c-deg"), 55, 230));
 
     push(tracks.t35, makeTextTrack(el.querySelector(".c-conduits-mid .cm-head > span:first-child"), 0, 130));
