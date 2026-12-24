@@ -4,8 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sharath Srinivasan · Robotics &amp; AI Engineer</title>
-<meta name="description" content="Sharath Srinivasan, Specialist Programmer in the Infosys Strategic Technology Group: autonomous vehicles and robots on ROS, data platforms and machine learning on Snowflake, and AI agents for business work.">
+<meta name="description" content="Sharath Srinivasan builds self-driving vehicles and robots on ROS, data and machine learning platforms on Snowflake, and AI agents for business work. Specialist Programmer, Infosys Strategic Technology Group.">
 <meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://sharathsrini.github.io/">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sharathsrini.github.io/">
+<meta property="og:title" content="Sharath Srinivasan · Robotics &amp; AI Engineer">
+<meta property="og:description" content="Self-driving vehicles, data platforms and AI agents that work outside the lab.">
+<meta property="og:image" content="https://sharathsrini.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sharath Srinivasan, robotics and AI engineer">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -63,7 +75,7 @@ h1 .ln:last-child{color:transparent;-webkit-text-stroke:1.2px rgba(241,243,247,.
 .split .ch{display:inline-block;opacity:0;transform:translateY(.42em) rotateX(-72deg);transform-origin:50% 100%;animation:rise 1s var(--ease) forwards;animation-delay:calc(var(--d)*26ms + 120ms)}
 @keyframes rise{to{opacity:1;transform:none}}
 .lede{font-size:clamp(20px,2vw,24px);line-height:1.5;color:var(--body);max-width:640px;margin:30px 0 0}
-.rot{display:inline-grid;vertical-align:bottom;height:1.5em;overflow:hidden}
+.rot{display:grid;height:1.5em;overflow:hidden}
 .rot span{grid-area:1/1;transition:transform .8s var(--ease),opacity .8s;transform:translateY(100%);opacity:0;white-space:nowrap;font-weight:600}
 .rot span.on{transform:none;opacity:1}.rot span.out{transform:translateY(-100%);opacity:0}
 .rot .c1{color:var(--sky)}.rot .c2{color:var(--amber)}.rot .c3{color:var(--green)}
@@ -214,8 +226,8 @@ footer p{margin:0;line-height:1.6}
   .points li,.job,.items li{grid-template-columns:minmax(0,1fr);gap:4px}
   .job{margin:0 0 6px;padding:18px 0}
   .job:hover{background:none;border-color:transparent}
-  .stage{perspective:none;height:auto;display:block;cursor:auto}
-  .ring{transform:none!important;width:auto;height:auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;transition:none}
+  .stage{perspective:none;height:auto;display:block;place-items:stretch;cursor:auto}
+  .ring{transform:none!important;width:100%;height:auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;transition:none}
   .card{position:relative;flex:0 0 84%;transform:none;scroll-snap-align:start;min-height:290px;backface-visibility:visible;-webkit-backface-visibility:visible}
   .ctrl{display:none}
   .archive td.l,.archive th.l{display:none}
@@ -245,9 +257,9 @@ footer p{margin:0;line-height:1.6}
 <header id="topbar">
   <a class="mark" href="#top">Sharath Srinivasan <i>/ robotics &amp; AI</i></a>
   <nav aria-label="Main">
-    <a class="opt" href="#stack">Stack</a>
     <a class="opt" href="#work">Work</a>
     <a href="#projects">Projects</a>
+    <a class="opt" href="#stack">Stack</a>
     <a href="map/">Map</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -260,17 +272,18 @@ footer p{margin:0;line-height:1.6}
       <div id="nameHost">
         <h1 id="name" class="split" aria-label="Sharath Srinivasan"><span class="ln">Sharath</span><span class="ln">Srinivasan</span></h1>
       </div>
-      <p class="lede">I write software for machines and data that have to work outside the lab. Nine years of
-        <span class="rot"><span class="c1 on">robots and self-driving vehicles,</span><span class="c2" aria-hidden="true">data platforms and machine learning,</span><span class="c3" aria-hidden="true">AI agents for business work,</span></span>
-        from the first prototype to the people who use it.</p>
+      <p class="lede">I build
+        <span class="rot"><span class="c1 on">robots and self-driving vehicles</span><span class="c2" aria-hidden="true">data platforms and machine learning</span><span class="c3" aria-hidden="true">AI agents for business work</span></span>
+        that hold up outside the lab, and I stay with them from the first prototype to the people who use them.</p>
       <div class="cta">
-        <a class="btn primary" href="#stack">See the stack <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn primary" href="#work">See my work <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/sharath-srinivasan/">LinkedIn</a>
         <a class="btn" href="https://github.com/sharathsrini">GitHub</a>
       </div>
       <div class="facts reveal">
         <div><b class="num" data-count="9" data-suffix="+">9+</b><span>years at Infosys, since 2017</span></div>
         <div><b class="num" data-count="4">4</b><span>vehicle types made to drive themselves</span></div>
-        <div><b class="num" data-count="70" data-suffix="+">70+</b><span>tools and frameworks used in real projects</span></div>
+        <div><b class="num" data-count="2">2</b><span>research papers submitted in 2026</span></div>
         <div><b class="num" data-count="156">156</b><span>stars on my Kalman filter notebook</span></div>
       </div>
     </div>
@@ -322,15 +335,15 @@ footer p{margin:0;line-height:1.6}
         <div class="what">Specialist Programmer, Infosys Strategic Technology Group</div>
         <ul class="toc" aria-label="On this page">
           <li><a href="#about">About</a></li>
-          <li><a href="#stack">Stack</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#research">Research</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="map/">Project map</a></li>
+          <li><a href="#stack">Stack</a></li>
           <li><a href="#activity">Activity</a></li>
           <li><a href="#archive">Archive</a></li>
         </ul>
-        <div class="links"><a href="https://github.com/sharathsrini">GitHub</a><a href="#contact">Contact</a></div>
+        <div class="links"><a href="https://www.linkedin.com/in/sharath-srinivasan/">LinkedIn</a><a href="https://github.com/sharathsrini">GitHub</a></div>
       </aside>
 
       <div class="content">
@@ -341,24 +354,6 @@ footer p{margin:0;line-height:1.6}
           <p class="reveal">Since 2023 I've been a Specialist Programmer in the Infosys Strategic Technology Group. It's a small core team of engineers who work across many technologies and take on the technically hardest parts of client projects. For me that means a robot one quarter and a data platform or an agent system the next.</p>
           <p class="reveal">I mentor four engineers in the group and guide three more on the robotics team, and I make short animated explainers on machine learning methods for colleagues.</p>
           <p class="reveal" style="color:var(--mute)">Off the clock: chess, badminton, Formula 1, the gym, cooking South Indian food on weekends, and learning German (B1, slowly).</p>
-        </section>
-
-        <section id="stack" class="stack">
-          <span class="label">Stack</span>
-          <h2 class="reveal">What I've built with</h2>
-          <p class="reveal" style="color:var(--mute);font-size:16px">Everything here has been in a project that shipped or a prototype a client used.</p>
-          <dl class="reveal">
-            <div><dt>Robotics</dt><dd><span>ROS</span><span>ROS 2</span><span>multi-master ROS</span><span>Nav2</span><span>Isaac Sim</span><span>NVIDIA Jetson</span><span>SLAM</span><span>NDT localisation</span><span>multi-lidar</span><span>Hybrid A*</span><span>model predictive control</span><span>PID</span><span>Kalman and particle filters</span><span>fleet management</span><span>private 5G</span></dd></div>
-            <div><dt>Vision</dt><dd><span>OpenCV</span><span>CNN classifiers</span><span>semantic segmentation</span><span>object detection</span><span>Azure Vision</span><span>Groq Llama Vision</span></dd></div>
-            <div><dt>Machine learning</dt><dd><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>anomaly detection</span><span>isolation forest</span><span>MAD and z-score</span><span>time-series forecasting</span><span>deep reinforcement learning</span><span>vision-language-action models</span></dd></div>
-            <div><dt>LLMs and agents</dt><dd><span>LangChain</span><span>LangGraph</span><span>CrewAI</span><span>Azure AI Foundry</span><span>Azure AI Agent Service</span><span>Azure OpenAI</span><span>Copilot Studio</span><span>Gemini</span><span>Snowflake Cortex</span><span>retrieval (RAG)</span><span>vector stores</span></dd></div>
-            <div><dt>Data</dt><dd><span>Snowflake</span><span>Snowpark</span><span>dbt</span><span>Oracle</span><span>SAP BODS</span><span>Azure Data Factory</span><span>Postgres</span><span>Streamlit</span><span>ETL</span><span>warehouse migration</span></dd></div>
-            <div><dt>Cloud</dt><dd><span>AWS SageMaker</span><span>AWS RoboMaker</span><span>S3</span><span>CloudWatch</span><span>Azure ML</span><span>Azure IoT</span><span>AKS</span><span>Terraform</span></dd></div>
-            <div><dt>Build and ship</dt><dd><span>Docker</span><span>Kubernetes</span><span>Jenkins</span><span>GitHub Actions</span><span>Azure DevOps</span><span>Git</span><span>Linux</span></dd></div>
-            <div><dt>Business systems</dt><dd><span>SAP HANA</span><span>ServiceNow</span></dd></div>
-            <div><dt>Languages</dt><dd><span>Python</span><span>C++</span><span>C</span><span>SQL</span><span>Kotlin</span><span>Swift</span></dd></div>
-            <div><dt>Hardware</dt><dd><span>ECU firmware</span><span>battery management</span><span>radar and inertial sensors</span></dd></div>
-          </dl>
         </section>
 
         <section id="work">
@@ -450,6 +445,24 @@ footer p{margin:0;line-height:1.6}
           <div class="ctrl"><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div>
         </section>
 
+        <section id="stack" class="stack">
+          <span class="label">Stack</span>
+          <h2 class="reveal">What I've built with</h2>
+          <p class="reveal" style="color:var(--mute);font-size:16px">Most of this comes from projects that shipped or prototypes clients used. A few, like Swift, come from things I built to learn.</p>
+          <dl class="reveal">
+            <div><dt>Robotics</dt><dd><span>ROS</span><span>ROS 2</span><span>multi-master ROS</span><span>Nav2</span><span>Isaac Sim</span><span>NVIDIA Jetson</span><span>SLAM</span><span>NDT localisation</span><span>multi-lidar</span><span>Hybrid A*</span><span>model predictive control</span><span>PID</span><span>Kalman and particle filters</span><span>fleet management</span><span>private 5G</span></dd></div>
+            <div><dt>Vision</dt><dd><span>OpenCV</span><span>CNN classifiers</span><span>semantic segmentation</span><span>object detection</span><span>Azure Vision</span><span>Groq Llama Vision</span></dd></div>
+            <div><dt>Machine learning</dt><dd><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>anomaly detection</span><span>isolation forest</span><span>MAD and z-score</span><span>time-series forecasting</span><span>deep reinforcement learning</span><span>vision-language-action models</span></dd></div>
+            <div><dt>LLMs and agents</dt><dd><span>LangChain</span><span>LangGraph</span><span>CrewAI</span><span>Azure AI Foundry</span><span>Azure AI Agent Service</span><span>Azure OpenAI</span><span>Copilot Studio</span><span>Gemini</span><span>Snowflake Cortex</span><span>retrieval (RAG)</span><span>vector stores</span></dd></div>
+            <div><dt>Data</dt><dd><span>Snowflake</span><span>Snowpark</span><span>dbt</span><span>Oracle</span><span>SAP BODS</span><span>Azure Data Factory</span><span>Postgres</span><span>Streamlit</span><span>ETL</span><span>warehouse migration</span></dd></div>
+            <div><dt>Cloud</dt><dd><span>AWS SageMaker</span><span>AWS RoboMaker</span><span>S3</span><span>CloudWatch</span><span>Azure ML</span><span>Azure IoT</span><span>AKS</span><span>Terraform</span></dd></div>
+            <div><dt>Build and ship</dt><dd><span>Docker</span><span>Kubernetes</span><span>Jenkins</span><span>GitHub Actions</span><span>Azure DevOps</span><span>Git</span><span>Linux</span></dd></div>
+            <div><dt>Business systems</dt><dd><span>SAP HANA</span><span>ServiceNow</span></dd></div>
+            <div><dt>Languages</dt><dd><span>Python</span><span>C++</span><span>C</span><span>SQL</span><span>Kotlin</span><span>Swift</span></dd></div>
+            <div><dt>Hardware</dt><dd><span>ECU firmware</span><span>battery management</span><span>radar and inertial sensors</span></dd></div>
+          </dl>
+        </section>
+
         <section id="activity">
           <span class="label">Activity</span>
           <h2 class="reveal">On GitHub lately</h2>
@@ -485,8 +498,7 @@ footer p{margin:0;line-height:1.6}
               <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Time-Series-Analysis">Time-series analysis</a><div>Decomposition, stationarity and forecasting, worked through by hand.</div></td><td class="l">Jupyter</td></tr>
               <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Human-Protein-Atlas">Human Protein Atlas</a><div>Multi-label image classification of protein locations in cells.</div></td><td class="l">Jupyter</td></tr>
               <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Pytorch_Projects">PyTorch projects</a><div>Small experiments from learning PyTorch.</div></td><td class="l">PyTorch</td></tr>
-              <tr class="grp"><td colspan="3">Apps and writing</td></tr>
-              <tr><td class="y">2025</td><td><a href="https://github.com/sharathsrini/my-digital-garden">Digital garden</a><div>Notes on robotics, ML and agents, kept as linked pages.</div></td><td class="l">Jekyll</td></tr>
+              <tr class="grp"><td colspan="3">Apps</td></tr>
               <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Virtual-Tourist">iOS apps</a><div>Virtual Tourist, Pitch Perfect, MemeMe and Food Pin, from learning Swift.</div></td><td class="l">Swift</td></tr>
             </tbody>
           </table>
@@ -500,7 +512,8 @@ footer p{margin:0;line-height:1.6}
     <div class="wrap">
       <h2 class="reveal">Building something that has to <em>work</em> in the real world?</h2>
       <div class="cta reveal">
-        <a class="btn primary" href="https://github.com/sharathsrini">Find me on GitHub <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn primary" href="https://www.linkedin.com/in/sharath-srinivasan/">Message me on LinkedIn <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn" href="https://github.com/sharathsrini">GitHub</a>
       </div>
     </div>
   </section>
@@ -553,7 +566,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 /* header, progress bar, index highlight, figure caption */
 const bar = document.getElementById('topbar'), prog = document.getElementById('progress'), figcap = document.getElementById('figcap');
 const tocLinks = [...document.querySelectorAll('.toc a')];
-const tocTargets = tocLinks.map(a => document.querySelector(a.getAttribute('href')));
+const tocTargets = tocLinks.map(a => a.hash && a.pathname === location.pathname ? document.getElementById(a.hash.slice(1)) : null);
 const capSecs = [...document.querySelectorAll('[data-cap]')];
 const absTop = el => el.getBoundingClientRect().top + scrollY;
 let lastCap = '';
@@ -813,7 +826,7 @@ const draw = days => {
 };
 const fromSnapshot = () => fetch('activity.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
   draw(j.days);
-  sum.innerHTML = '<b>' + j.total + '</b> public contributions in the last year, on <b>' + j.active_days + '</b> days. Longest streak <b>' + j.longest_streak + '</b> days.';
+  sum.innerHTML = '<b>' + j.total + '</b> public contributions in the last year.';
 });
 const fromEvents = () => fetch('https://api.github.com/users/sharathsrini/events/public?per_page=100').then(r => { if (!r.ok) throw 0; return r.json(); }).then(ev => {
   const today = new Date(); const days = [];
