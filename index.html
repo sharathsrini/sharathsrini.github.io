@@ -210,6 +210,20 @@ footer p{margin:0;line-height:1.6}
 .engine i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
 .engine.on i{background:var(--green);box-shadow:0 0 10px var(--green)}
 
+.try{padding:12vh 0 6vh}
+.try h2{font-size:clamp(30px,4.2vw,52px);line-height:1.08;letter-spacing:-.03em;max-width:18em}
+.try .wrap>p{margin:16px 0 34px;max-width:560px}
+.plays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.play{display:flex;flex-direction:column;text-decoration:none;color:var(--body);background:rgba(17,22,30,.92);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .25s,transform .25s var(--ease)}
+.play:hover{border-color:rgba(255,255,255,.32);transform:translateY(-3px)}
+.play img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.play b{color:var(--ink);font-size:19px;line-height:1.25;letter-spacing:-.01em;margin:16px 18px 0}
+.play span{font-size:15.5px;line-height:1.5;margin:6px 18px 0}
+.play small{font-size:14px;line-height:1.45;color:var(--mute);margin:auto 18px 18px;padding-top:12px}
+.play i{font-style:normal;color:var(--amber)}
+@media (max-width:980px){.plays{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.plays{grid-template-columns:minmax(0,1fr)}.try{padding:8vh 0 4vh}}
+
 @media (max-width:980px){
   .veil{background:linear-gradient(rgba(11,14,19,.4),rgba(11,14,19,.8))}
   .index .wrap{grid-template-columns:minmax(0,1fr)}
@@ -257,6 +271,7 @@ footer p{margin:0;line-height:1.6}
 <header id="topbar">
   <a class="mark" href="#top">Sharath Srinivasan <i>/ robotics &amp; AI</i></a>
   <nav aria-label="Main">
+    <a href="#try">Try it</a>
     <a class="opt" href="#work">Work</a>
     <a href="#projects">Projects</a>
     <a class="opt" href="#stack">Stack</a>
@@ -276,7 +291,8 @@ footer p{margin:0;line-height:1.6}
         <span class="rot"><span class="c1 on">robots and self-driving vehicles</span><span class="c2" aria-hidden="true">data platforms and machine learning</span><span class="c3" aria-hidden="true">AI agents for business work</span></span>
         that hold up outside the lab, and I stay with them from the first prototype to the people who use them.</p>
       <div class="cta">
-        <a class="btn primary" href="#work">See my work <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn primary" href="#try">Try something <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn" href="#work">See my work</a>
         <a class="btn" href="https://www.linkedin.com/in/sharath-srinivasan/">LinkedIn</a>
         <a class="btn" href="https://github.com/sharathsrini">GitHub</a>
       </div>
@@ -288,6 +304,24 @@ footer p{margin:0;line-height:1.6}
       </div>
     </div>
     <div class="cue mono" aria-hidden="true"><i></i>scroll</div>
+  </section>
+
+  <section class="try" id="try" data-scene="0" data-cap="fig. 0|sensor sphere, 16k points">
+    <div class="wrap">
+      <h2 class="reveal">Robots and software that know when they are wrong.</h2>
+      <p class="reveal">Nine of them run right here in your browser. Each one says where it breaks, with numbers you can run again.</p>
+      <div class="plays reveal">
+        <a class="play" href="fusion/"><img src="try/fusion.webp" width="640" height="320" alt="" loading="lazy" decoding="async"><b>Fool the filter</b><span>Feed a position filter bad GPS and see whether it notices.</span><small><i>Where it breaks</i> If it trusts every reading, its error grows from 0.27 to 0.66 m.</small></a>
+        <a class="play" href="tow-train/"><img src="try/tow-train.webp" width="640" height="320" alt="" loading="lazy" decoding="async"><b>Park the tow train</b><span>Drive a truck with three trailers to the dock. Then let the planner do it.</span><small><i>Where it breaks</i> If one trailer is 10% longer than planned, up to 79% of runs touch a rack.</small></a>
+        <a class="play" href="lost/"><img src="try/lost.webp" width="640" height="320" alt="" loading="lazy" decoding="async"><b>Where am I?</b><span>Pick up a truck, drop it elsewhere, and see which filter finds it.</span><small><i>Where it breaks</i> With 100 blind guesses it found itself in 31 of 200 tries.</small></a>
+        <a class="play" href="radar/"><img src="try/radar.webp" width="640" height="320" alt="" loading="lazy" decoding="async"><b>Bend the radar</b><span>Drag a cyclist around a car and watch a straight line stand in for an arc.</span><small><i>Where it breaks</i> With a blurry radar it claims 95% certainty and is right 42% of the time.</small></a>
+        <a class="play" href="pid/"><img src="try/pid.webp" width="640" height="320" alt="" loading="lazy" decoding="async"><b>Tune it yourself</b><span>Three sliders steer a car. Hold the line when the steering reacts late.</span><small><i>Where it breaks</i> The sharpest tuning left the road in 171 of 200 drives.</small></a>
+        <a class="play" href="invoices/"><img src="try/invoices.webp" width="640" height="320" alt="" loading="lazy" decoding="async"><b>Spot the wrong invoice</b><span>Twenty seconds per invoice, ten rounds, you against plain rules.</span><small><i>Where it breaks</i> The rules catch 176 of 200 errors and stop 6 of 100 correct invoices.</small></a>
+        <a class="play" href="forecast/"><img src="try/forecast.webp" width="640" height="320" alt="" loading="lazy" decoding="async"><b>Can you beat the lazy forecast?</b><span>Draw the next eight weeks. Then compare with a copy of last year.</span><small><i>Where it breaks</i> On US births, a classic method beat that copy only 58% of the time.</small></a>
+        <a class="play" href="frames/"><img src="try/frames.webp" width="640" height="320" alt="" loading="lazy" decoding="async"><b>Whose left is it?</b><span>Find a hidden box from its numbers, then guess which bug moved it.</span><small><i>Where it breaks</i> A common GPS shortcut is off by 10 cm at 1 km, and 10 m at 10 km.</small></a>
+        <a class="play" href="temi/"><img src="try/temi.webp" width="640" height="320" alt="" loading="lazy" decoding="async"><b>Send the robot</b><span>File an order, watch the robot drive, then cut the network.</span><small><i>Where it breaks</i> The old app got to one order out of 500.</small></a>
+      </div>
+    </div>
   </section>
 
   <section class="chapter" id="robotics" data-scene="1" data-cap="fig. 1|lidar rings over terrain, planned path in amber" style="--c:var(--blue)">
@@ -334,6 +368,7 @@ footer p{margin:0;line-height:1.6}
         <div class="who">Sharath Srinivasan</div>
         <div class="what">Specialist Programmer, Infosys Strategic Technology Group</div>
         <ul class="toc" aria-label="On this page">
+          <li><a href="#try">Try it</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#research">Research</a></li>
@@ -435,10 +470,10 @@ footer p{margin:0;line-height:1.6}
           <div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Selected projects">
             <div class="ring" id="ring">
               <article class="card" style="--i:0;--c:var(--blue)"><div class="top mono"><span>01</span><span class="star">★ 156</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Kalman-Filter-for-Sensor-Fusion">Kalman Filter for Sensor Fusion</a></h3><p>A free course and a small Python package that fuse wheels, IMU and GPS, plus a <a href="fusion/">live version you can try to fool</a>.</p><div class="foot mono"><span>Python · Jupyter</span><span>2026</span></div></article>
-              <article class="card" style="--i:1;--c:var(--green)"><div class="top mono"><span>02</span><span>new</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Agentic-Invoice-Auditor">Agentic Invoice Auditor</a></h3><p>LangGraph agents that read, translate and check invoices against an ERP, answer questions about them, and hand doubtful ones to a person.</p><div class="foot mono"><span>Python · LangGraph</span><span>2026</span></div></article>
-              <article class="card" style="--i:2;--c:var(--amber)"><div class="top mono"><span>03</span><span>new</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Temi-Sap-Control">Temi SAP Control</a></h3><p>An Android app that turns SAP HANA commands into robot moves, with live status and speech.</p><div class="foot mono"><span>Kotlin · Android</span><span>2026</span></div></article>
-              <article class="card" style="--i:3;--c:var(--blue)"><div class="top mono"><span>04</span><span class="star">★ 25</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Particle-Filter">Particle Filter</a></h3><p>Localising a car from noisy measurements with a cloud of weighted guesses, in C++.</p><div class="foot mono"><span>C++</span><span>2018</span></div></article>
-              <article class="card" style="--i:4;--c:var(--red)"><div class="top mono"><span>05</span><span class="star">★ 7</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Semantic-Segmentation-for-Kitti-Dataset">Road segmentation on KITTI</a></h3><p>A network that labels every road pixel in a front-camera image.</p><div class="foot mono"><span>Python · TensorFlow</span><span>2018</span></div></article>
+              <article class="card" style="--i:1;--c:var(--green)"><div class="top mono"><span>02</span><span>new</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Agentic-Invoice-Auditor">Agentic Invoice Auditor</a></h3><p>LangGraph agents that read and check invoices, and a public test of 300 made-up ones that shows what a checker misses.</p><div class="foot mono"><span>Python · LangGraph</span><span>2026</span></div></article>
+              <article class="card" style="--i:2;--c:var(--amber)"><div class="top mono"><span>03</span><span>new</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Temi-Sap-Control">Temi SAP Control</a></h3><p>An Android app that sends a service robot on errands from SAP. It remembers what is done and carries on after a restart.</p><div class="foot mono"><span>Kotlin · Android</span><span>2026</span></div></article>
+              <article class="card" style="--i:3;--c:var(--blue)"><div class="top mono"><span>04</span><span class="star">★ 25</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Particle-Filter">Particle Filter</a></h3><p>A thousand guesses that find a lost truck, next to a Kalman filter that cannot. A small C++ library.</p><div class="foot mono"><span>C++ · JavaScript</span><span>2026</span></div></article>
+              <article class="card" style="--i:4;--c:var(--red)"><div class="top mono"><span>05</span><span>new</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Path-Planning-For-Autonomous-Vehicles">Path planning for vehicles</a></h3><p>Hybrid A*, RRT* and lane changes for a car, and a planner for a truck with up to five trailers.</p><div class="foot mono"><span>Python · JavaScript</span><span>2026</span></div></article>
               <article class="card" style="--i:5;--c:var(--amber)"><div class="top mono"><span>06</span><span>team</span></div><div class="bar"></div><h3><a href="https://github.com/sharathsrini/Capstone-Project">Capstone: ROS on a real car</a></h3><p>With team Auto.io: following waypoints, reading traffic lights and driving the car through ROS.</p><div class="foot mono"><span>ROS · C++ · Python</span><span>2018</span></div></article>
             </div>
           </div>
@@ -482,11 +517,7 @@ footer p{margin:0;line-height:1.6}
             <thead><tr><th>Year</th><th>Project</th><th class="l">Built with</th></tr></thead>
             <tbody>
               <tr class="grp"><td colspan="3">State estimation and control</td></tr>
-              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Extended-Kalman-Filter-for-Sensor-Fusion">Extended Kalman Filter</a> <span class="star mono">★4</span><div>Lidar and radar fusion for a nonlinear system, with the Jacobians written out.</div></td><td class="l">Python</td></tr>
               <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/All-About-Filters">All About Filters</a><div>A playground of filter implementations for localising a robot.</div></td><td class="l">Python</td></tr>
-              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/PID-Control">PID Control</a><div>Steering a simulated car around a track with a hand-tuned PID loop.</div></td><td class="l">C++</td></tr>
-              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Path-Planning-For-Autonomous-Vehicles">Path planning for autonomous vehicles</a><div>Search-based planning experiments for road vehicles.</div></td><td class="l">Jupyter</td></tr>
-              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/GPS_to_Local_Coordinates">GPS to local coordinates</a><div>Turning GPS fixes into a local frame a planner can use.</div></td><td class="l">Jupyter</td></tr>
               <tr><td class="y">2019</td><td><a href="https://github.com/sharathsrini/Transformation-and-Rotations">Transformations and rotations</a><div>Coordinate frames, the thing every robotics bug comes back to.</div></td><td class="l">Jupyter</td></tr>
               <tr class="grp"><td colspan="3">Perception</td></tr>
               <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Traffic-Sign-Classifier">Traffic sign classifier</a> <span class="star mono">★4</span><div>A convolutional network that reads German traffic signs.</div></td><td class="l">Jupyter</td></tr>
@@ -495,7 +526,6 @@ footer p{margin:0;line-height:1.6}
               <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Lane-Detection-Using-Computer-Vision">Lane detection</a><div>Canny edges and Hough lines, the first thing everyone builds.</div></td><td class="l">OpenCV</td></tr>
               <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Behavioral-Clonning">Behavioural cloning</a><div>A network that learned to steer from laps driven in a simulator.</div></td><td class="l">Keras</td></tr>
               <tr class="grp"><td colspan="3">Machine learning</td></tr>
-              <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Time-Series-Analysis">Time-series analysis</a><div>Decomposition, stationarity and forecasting, worked through by hand.</div></td><td class="l">Jupyter</td></tr>
               <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Human-Protein-Atlas">Human Protein Atlas</a><div>Multi-label image classification of protein locations in cells.</div></td><td class="l">Jupyter</td></tr>
               <tr><td class="y">2018</td><td><a href="https://github.com/sharathsrini/Pytorch_Projects">PyTorch projects</a><div>Small experiments from learning PyTorch.</div></td><td class="l">PyTorch</td></tr>
               <tr class="grp"><td colspan="3">Apps</td></tr>
