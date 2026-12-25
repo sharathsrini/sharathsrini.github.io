@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="234" viewBox="0 0 820 234" role="img" aria-label="GitHub activity over the last year">
 <rect width="820" height="234" rx="14" fill="#0b0e13"/>
 <text x="28" y="38" fill="#e9edf3" font-family="'Avenir Next',Avenir,'Nunito Sans','Segoe UI',system-ui,-apple-system,sans-serif" font-size="19" font-weight="700">GitHub activity</text>
-<text x="28" y="66" font-family="'Avenir Next',Avenir,'Nunito Sans','Segoe UI',system-ui,-apple-system,sans-serif"><tspan fill="#e9edf3" font-size="15" font-weight="700">90</tspan><tspan fill="#8a93a3" font-size="12.5" dx="6">contributions in the last year</tspan></text>
-<text x="314.0" y="66" font-family="'Avenir Next',Avenir,'Nunito Sans','Segoe UI',system-ui,-apple-system,sans-serif"><tspan fill="#e9edf3" font-size="15" font-weight="700">17</tspan><tspan fill="#8a93a3" font-size="12.5" dx="6">active days</tspan></text>
+<text x="28" y="66" font-family="'Avenir Next',Avenir,'Nunito Sans','Segoe UI',system-ui,-apple-system,sans-serif"><tspan fill="#e9edf3" font-size="15" font-weight="700">211</tspan><tspan fill="#8a93a3" font-size="12.5" dx="6">contributions in the last year</tspan></text>
+<text x="314.0" y="66" font-family="'Avenir Next',Avenir,'Nunito Sans','Segoe UI',system-ui,-apple-system,sans-serif"><tspan fill="#e9edf3" font-size="15" font-weight="700">18</tspan><tspan fill="#8a93a3" font-size="12.5" dx="6">active days</tspan></text>
 <text x="463.2" y="66" font-family="'Avenir Next',Avenir,'Nunito Sans','Segoe UI',system-ui,-apple-system,sans-serif"><tspan fill="#e9edf3" font-size="15" font-weight="700">2</tspan><tspan fill="#8a93a3" font-size="12.5" dx="6">longest streak, days</tspan></text>
 <text x="28" y="84" fill="#8a93a3" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">Dec</text>
 <rect x="28" y="92" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2025-12-21</title></rect>
@@ -95,7 +95,7 @@
 <rect x="196" y="92" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-03-15</title></rect>
 <rect x="196" y="106" width="11" height="11" rx="2.5" fill="#4c86ff"><title>5 on 2026-03-16</title></rect>
 <rect x="196" y="120" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-03-17</title></rect>
-<rect x="196" y="134" width="11" height="11" rx="2.5" fill="#4c86ff"><title>5 on 2026-03-18</title></rect>
+<rect x="196" y="134" width="11" height="11" rx="2.5" fill="#4c86ff"><title>7 on 2026-03-18</title></rect>
 <rect x="196" y="148" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-03-19</title></rect>
 <rect x="196" y="162" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-03-20</title></rect>
 <rect x="196" y="176" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-03-21</title></rect>
@@ -217,7 +217,7 @@
 <rect x="420" y="176" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-07-11</title></rect>
 <rect x="434" y="92" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-07-12</title></rect>
 <rect x="434" y="106" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-07-13</title></rect>
-<rect x="434" y="120" width="11" height="11" rx="2.5" fill="#4c86ff"><title>4 on 2026-07-14</title></rect>
+<rect x="434" y="120" width="11" height="11" rx="2.5" fill="#2550a8"><title>4 on 2026-07-14</title></rect>
 <rect x="434" y="134" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-07-15</title></rect>
 <rect x="434" y="148" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-07-16</title></rect>
 <rect x="434" y="162" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-07-17</title></rect>
@@ -230,7 +230,7 @@
 <rect x="448" y="162" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-07-24</title></rect>
 <rect x="448" y="176" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-07-25</title></rect>
 <rect x="462" y="92" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-07-26</title></rect>
-<rect x="462" y="106" width="11" height="11" rx="2.5" fill="#4c86ff"><title>4 on 2026-07-27</title></rect>
+<rect x="462" y="106" width="11" height="11" rx="2.5" fill="#2550a8"><title>4 on 2026-07-27</title></rect>
 <rect x="462" y="120" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-07-28</title></rect>
 <rect x="462" y="134" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-07-29</title></rect>
 <rect x="462" y="148" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-07-30</title></rect>
@@ -378,14 +378,15 @@
 <rect x="742" y="106" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-12-14</title></rect>
 <rect x="742" y="120" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-12-15</title></rect>
 <rect x="742" y="134" width="11" height="11" rx="2.5" fill="#a9c6ff"><title>29 on 2026-12-16</title></rect>
-<rect x="742" y="148" width="11" height="11" rx="2.5" fill="#a9c6ff"><title>12 on 2026-12-17</title></rect>
+<rect x="742" y="148" width="11" height="11" rx="2.5" fill="#a9c6ff"><title>13 on 2026-12-17</title></rect>
 <rect x="742" y="162" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-12-18</title></rect>
 <rect x="742" y="176" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-12-19</title></rect>
 <rect x="756" y="92" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-12-20</title></rect>
 <rect x="756" y="106" width="11" height="11" rx="2.5" fill="#a9c6ff"><title>15 on 2026-12-21</title></rect>
 <rect x="756" y="120" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-12-22</title></rect>
-<rect x="756" y="134" width="11" height="11" rx="2.5" fill="#4c86ff"><title>5 on 2026-12-23</title></rect>
+<rect x="756" y="134" width="11" height="11" rx="2.5" fill="#4c86ff"><title>7 on 2026-12-23</title></rect>
 <rect x="756" y="148" width="11" height="11" rx="2.5" fill="#161c26"><title>0 on 2026-12-24</title></rect>
+<rect x="756" y="162" width="11" height="11" rx="2.5" fill="#a9c6ff"><title>116 on 2026-12-25</title></rect>
 <text x="28" y="212" fill="#8a93a3" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">Public contributions · updated daily</text>
 <text x="662" y="212" fill="#8a93a3" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">less</text>
 <rect x="692" y="203" width="11" height="11" rx="2.5" fill="#161c26"/>
